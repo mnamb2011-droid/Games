@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>دومينو برو — Galaxy A26 Edition</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0f172a;
+      --surface-2: #182235;
+      --surface-3: #28354d;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-strong: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --accent-glow: rgba(245, 158, 11, 0.4);
+      --table-1: #07291c;
+      --table-2: #02120c;
+      --table-border: #1e4231;
+      --tile-bg: #fffdf7;
+      --tile-border: #d6cfc2;
+      --tile-pip: #111827;
+      --tile-div: #c2b8a3;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+    }
+
+    body[data-theme="wood"] {
+      --table-1: #2a1810;
+      --table-2: #120906;
+      --table-border: #4a2c1d;
+      --accent: #f59e0b;
+      --accent-strong: #d97706;
+    }
+
+    body[data-theme="emerald"] {
+      --table-1: #0b462b;
+      --table-2: #042114;
+      --table-border: #1b6944;
+      --accent: #34d399;
+      --accent-strong: #059669;
+      --accent-soft: rgba(52, 211, 153, 0.18);
+      --accent-glow: rgba(52, 211, 153, 0.36);
+    }
+
+    body[data-theme="obsidian"] {
+      --table-1: #0d1424;
+      --table-2: #04070e;
+      --table-border: #253452;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-glow: rgba(56, 189, 248, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px 10px;
+      gap: 7px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 { font-size: 1.02rem; font-weight: 900; line-height: 1.1; }
+    .brand-text small { display: block; font-size: 0.66rem; color: var(--text-muted); font-weight: 600; }
+
+    .header-actions { display: flex; align-items: center; gap: 5px; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-3);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Scoreboard + Opponent Hand Strip */
+    .match-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--surface-3);
+      border-radius: 13px;
+      padding: 7px 10px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .player-score {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .player-score.opp { align-items: flex-end; }
+
+    .ps-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ps-name.active { color: var(--accent); }
+
+    .ps-val {
+      font-size: 1.2rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      line-height: 1.1;
+    }
+
+    .ps-tiles {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .boneyard-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--surface-3);
+      border-radius: 11px;
+      padding: 5px 10px;
+      text-align: center;
+    }
+
+    .boneyard-pill .lbl { font-size: 0.6rem; color: var(--text-muted); font-weight: 700; }
+    .boneyard-pill .cnt { font-size: 0.96rem; font-weight: 900; color: var(--accent); direction: ltr; }
+
+    /* Table Canvas Stage */
+    .table-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      border-radius: 18px;
+      border: 2px solid var(--table-border);
+      background: radial-gradient(circle at 50% 45%, var(--table-1), var(--table-2) 85%);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.5), var(--shadow);
+      overflow: hidden;
+    }
+
+    #boardCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    .turn-banner {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* End Picker Overlay (when a tile matches BOTH ends) */
+    .end-picker {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 15, 28, 0.92);
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: var(--shadow);
+      z-index: 20;
+    }
+
+    .end-picker.visible { display: flex; }
+
+    .end-btn {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .end-btn:active { transform: scale(0.94); }
+
+    /* Player Hand Tray */
+    .hand-section {
+      background: var(--surface);
+      border: 1px solid var(--surface-3);
+      border-radius: 16px;
+      padding: 8px 8px 9px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 2px;
+    }
+
+    .hand-tray {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      overflow: visible;
+      padding: 4px 0 2px;
+      direction: ltr;
+    }
+
+    /* Vertical Domino Tile in Hand — auto-fits all tiles with zero scrolling */
+    .dom-tile {
+      flex: 0 1 calc((100% - 30px) / 7);
+      max-width: 46px;
+      min-width: 34px;
+      height: 78px;
+      border-radius: 8px;
+      background: var(--tile-bg);
+      border: 1.5px solid var(--tile-border);
+      display: flex;
+      flex-direction: column;
+      padding: 3px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease;
+    }
+
+    .hand-tray.compact .dom-tile {
+      flex: 0 1 calc((100% - 35px) / 8);
+      max-width: 42px;
+      min-width: 30px;
+      height: 60px;
+      padding: 2px;
+      border-radius: 7px;
+    }
+
+    .hand-tray.compact .pip {
+      width: 5px;
+      height: 5px;
+    }
+
+    .hand-tray.compact .dom-divider {
+      margin: 1px 2px;
+    }
+
+    .dom-tile.playable {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1.5px var(--accent), 0 6px 14px var(--accent-glow);
+      transform: translateY(-3px);
+    }
+
+    .dom-tile.selected {
+      transform: translateY(-9px) scale(1.05);
+      box-shadow: 0 0 0 2.5px #38bdf8, 0 10px 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .dom-tile.disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+
+    .dom-half {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 2px;
+      gap: 1px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .dom-divider {
+      height: 1.5px;
+      background: var(--tile-div);
+      margin: 2px 3px;
+      border-radius: 2px;
+    }
+
+    .pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tile-pip);
+    }
+
+    /* Action Buttons Row */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .act-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--surface-3);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .act-btn:active { transform: scale(0.95); }
+    .act-btn.primary {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 5px 16px var(--accent-glow);
+    }
+
+    .act-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 52px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 95;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--surface-3);
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      box-shadow: var(--shadow);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(22px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 { font-size: 1.05rem; font-weight: 800; }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .chip-row.two { grid-template-columns: repeat(2, 1fr); }
+
+    .chip-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--surface-3);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chip-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--surface-2);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .switch {
+      width: 44px;
+      height: 25px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      position: relative;
+      border: none;
+      cursor: pointer;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch.on { background: var(--accent); }
+    .switch.on::after { transform: translateX(19px); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .stat-box .val { font-size: 1.3rem; font-weight: 900; color: var(--accent); direction: ltr; }
+    .stat-box .lbl { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+    .secondary-btn {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--surface-3);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body data-theme="wood">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🁣</div>
+        <div class="brand-text">
+          <h1>دومينو برو</h1>
+          <small id="modeSubtitle" style="cursor:pointer;color:var(--accent);">دومينو سحب • متوسط ▾</small>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btnSound" title="الصوت" aria-label="تبديل الصوت">
+          <svg id="iconSoundOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+        <button class="icon-btn" id="btnStats" title="الإحصائيات" aria-label="الإحصائيات">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="الإعدادات" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Match Scoreboard -->
+    <section class="match-bar">
+      <div class="player-score">
+        <div class="ps-name" id="youName">👤 أنت</div>
+        <div class="ps-val" id="youScore">0</div>
+        <div class="ps-tiles" id="youCount">7 ورقات</div>
+      </div>
+
+      <div class="boneyard-pill">
+        <div class="lbl">كومة السحب</div>
+        <div class="cnt" id="boneCount">14</div>
+      </div>
+
+      <div class="player-score opp">
+        <div class="ps-name" id="aiName">🤖 المعلم</div>
+        <div class="ps-val" id="aiScore">0</div>
+        <div class="ps-tiles" id="aiCount">7 ورقات</div>
+      </div>
+    </section>
+
+    <!-- Domino Table Canvas -->
+    <section class="table-stage">
+      <canvas id="boardCanvas"></canvas>
+      <div class="turn-banner" id="turnBanner">دورك — اختار ورقة مناسبة</div>
+
+      <div class="end-picker" id="endPicker">
+        <button class="end-btn" id="btnPlayLeft">الطرف الشمال (<span id="leftEndVal">0</span>)</button>
+        <button class="end-btn" id="btnPlayRight">الطرف اليمين (<span id="rightEndVal">0</span>)</button>
+      </div>
+    </section>
+
+    <!-- Player Hand -->
+    <section class="hand-section">
+      <div class="hand-header">
+        <span>ورقك (اضغط على الورقة المضيئة للعب)</span>
+        <span id="openEndsLabel" style="color:var(--accent);">الأطراف: —</span>
+      </div>
+      <div class="hand-tray" id="handTray"></div>
+    </section>
+
+    <!-- Bottom Controls -->
+    <footer class="action-row">
+      <button class="act-btn primary" id="btnDrawPass">اسحب ورقة</button>
+      <button class="act-btn" id="btnHint">💡 تلميح</button>
+      <button class="act-btn" id="btnNewMatch">ماتش جديد</button>
+    </footer>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="modalSettings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>إعدادات الدومينو</h3>
+        <button class="close-btn" data-close="modalSettings">✕</button>
+      </div>
+
+      <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">نظام اللعب</div>
+      <div class="chip-row two">
+        <button class="chip-btn" data-rule-set="draw">دومينو سحب (القهوة)</button>
+        <button class="chip-btn" data-rule-set="block">دومينو قفل (بدون سحب)</button>
+      </div>
+
+      <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-top:12px;">نقاط الفوز بالماتش</div>
+      <div class="chip-row">
+        <button class="chip-btn" data-target-set="50">50 نقطة</button>
+        <button class="chip-btn" data-target-set="100">100 نقطة</button>
+        <button class="chip-btn" data-target-set="150">150 نقطة</button>
+      </div>
+
+      <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-top:12px;">مظهر الطاولة</div>
+      <div class="chip-row">
+        <button class="chip-btn" data-theme-set="wood">طاولة القهوة</button>
+        <button class="chip-btn" data-theme-set="emerald">أخضر كازينو</button>
+        <button class="chip-btn" data-theme-set="obsidian">أسود ملكي</button>
+      </div>
+
+      <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-top:12px;">مستوى الصعوبة</div>
+      <div class="chip-row">
+        <button class="chip-btn" data-diff-set="easy">سهل</button>
+        <button class="chip-btn" data-diff-set="medium">متوسط</button>
+        <button class="chip-btn" data-diff-set="hard">صعب (معلم)</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="toggle-row">
+          <span>المؤثرات الصوتية</span>
+          <button class="switch on" id="swSound" aria-label="تفعيل الصوت"></button>
+        </div>
+        <div class="toggle-row" style="border-bottom:none;">
+          <span>اهتزاز اللمس (Haptics)</span>
+          <button class="switch on" id="swHaptic" aria-label="تفعيل الاهتزاز"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div class="modal-backdrop" id="modalStats">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>إحصائيات الدومينو</h3>
+        <button class="close-btn" data-close="modalStats">✕</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="val" id="stMatchesWon">0</div><div class="lbl">ماتشات فزتها</div></div>
+        <div class="stat-box"><div class="val" id="stRoundsWon">0</div><div class="lbl">أدوار فزتها</div></div>
+        <div class="stat-box"><div class="val" id="stPlayed">0</div><div class="lbl">أدوار ملعوبة</div></div>
+        <div class="stat-box"><div class="val" id="stBestRound">0</div><div class="lbl">أعلى نقاط دور</div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="btnResetStats">تصفير الإحصائيات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round / Match End Modal -->
+  <div class="modal-backdrop" id="modalRoundEnd">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2.6rem;margin-bottom:6px;" id="endEmoji">🏆</div>
+      <h3 style="font-size:1.25rem;margin-bottom:6px;" id="endTitle">دومينو!</h3>
+      <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:14px;" id="endSub"></p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="val" id="endYouScore">0</div><div class="lbl">نقاطك</div></div>
+        <div class="stat-box"><div class="val" id="endAiScore">0</div><div class="lbl">نقاط المعلم</div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btnNextRound">الدور التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'domino_a26_v1';
+      const STATS_KEY = 'domino_a26_stats_v1';
+
+      // 3x3 pip positions for values 0..6
+      const PIP_MAP = {
+        0: [],
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
+
+      const state = {
+        chain: [], // [{ a, b }] where a is left-facing value and b is right-facing value along the chain
+        anchorIdx: 0,
+        leftEnd: null,
+        rightEnd: null,
+        youHand: [],
+        aiHand: [],
+        boneyard: [],
+        turn: 'you', // 'you' | 'ai'
+        youScore: 0,
+        aiScore: 0,
+        selectedIdx: -1,
+        roundOver: false,
+        matchOver: false,
+        consecutivePasses: 0,
+        aiThinking: false,
+        settings: {
+          rule: 'draw', // 'draw' | 'block'
+          difficulty: 'medium', // 'easy' | 'medium' | 'hard'
+          targetScore: 100,
+          theme: 'wood',
+          sound: true,
+          haptic: true
+        }
+      };
+
+      let stats = { matchesWon: 0, roundsWon: 0, played: 0, bestRound: 0 };
+      let audioCtx = null;
+      let toastTimer = null;
+
+      // DOM refs
+      const canvas = document.getElementById('boardCanvas');
+      const ctx = canvas.getContext('2d');
+      const handTrayEl = document.getElementById('handTray');
+      const turnBannerEl = document.getElementById('turnBanner');
+      const endPickerEl = document.getElementById('endPicker');
+      const btnDrawPassEl = document.getElementById('btnDrawPass');
+      const toastEl = document.getElementById('toast');
+
+      // ---------- Audio (Realistic Wood/Ivory Domino Clack) ----------
+      function ensureAudio() {
+        if (!state.settings.sound) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function sfxClack() {
+        const c = ensureAudio();
+        if (!c) return;
+        try {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(920, c.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(210, c.currentTime + 0.055);
+          gain.gain.setValueAtTime(0.16, c.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.06);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start();
+          osc.stop(c.currentTime + 0.065);
+        } catch (_) {}
+      }
+
+      function sfxDraw() {
+        const c = ensureAudio();
+        if (!c) return;
+        try {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, c.currentTime);
+          gain.gain.setValueAtTime(0.07, c.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.05);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start();
+          osc.stop(c.currentTime + 0.055);
+        } catch (_) {}
+      }
+
+      function sfxWin() {
+        const c = ensureAudio();
+        if (!c) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => {
+            try {
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(f, c.currentTime);
+              gain.gain.setValueAtTime(0.09, c.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.22);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start();
+              osc.stop(c.currentTime + 0.23);
+            } catch (_) {}
+          }, i * 95);
+        });
+      }
+
+      function vibrate(p) {
+        if (!state.settings.haptic) return;
+        if (navigator.vibrate) {
+          try { navigator.vibrate(p); } catch (_) {}
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      }
+
+      // ---------- Domino Engine ----------
+      function createFullSet() {
+        const set = [];
+        for (let i = 0; i <= 6; i++) {
+          for (let j = i; j <= 6; j++) {
+            set.push({ a: i, b: j });
+          }
+        }
+        for (let i = set.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = set[i];
+          set[i] = set[j];
+          set[j] = tmp;
+        }
+        return set;
+      }
+
+      function pipSum(hand) {
+        return hand.reduce((acc, t) => acc + t.a + t.b, 0);
+      }
+
+      function getValidSides(tile) {
+        if (state.chain.length === 0) return ['left'];
+        const sides = [];
+        if (tile.a === state.leftEnd || tile.b === state.leftEnd) sides.push('left');
+        if (tile.a === state.rightEnd || tile.b === state.rightEnd) {
+          if (state.leftEnd !== state.rightEnd || sides.length === 0) sides.push('right');
+        }
+        return sides;
+      }
+
+      function hasPlayable(hand) {
+        return hand.some((t) => getValidSides(t).length > 0);
+      }
+
+      function placeTile(who, tileIdx, side) {
+        const hand = who === 'you' ? state.youHand : state.aiHand;
+        const tile = hand[tileIdx];
+        if (!tile) return false;
+
+        if (state.chain.length === 0) {
+          state.chain.push({ a: tile.a, b: tile.b });
+          state.anchorIdx = 0;
+          state.leftEnd = tile.a;
+          state.rightEnd = tile.b;
+        } else if (side === 'left') {
+          if (tile.b === state.leftEnd) {
+            state.chain.unshift({ a: tile.a, b: tile.b });
+            state.anchorIdx++;
+            state.leftEnd = tile.a;
+          } else if (tile.a === state.leftEnd) {
+            state.chain.unshift({ a: tile.b, b: tile.a });
+            state.anchorIdx++;
+            state.leftEnd = tile.b;
+          } else {
+            return false;
+          }
+        } else if (side === 'right') {
+          if (tile.a === state.rightEnd) {
+            state.chain.push({ a: tile.a, b: tile.b });
+            state.rightEnd = tile.b;
+          } else if (tile.b === state.rightEnd) {
+            state.chain.push({ a: tile.b, b: tile.a });
+            state.rightEnd = tile.a;
+          } else {
+            return false;
+          }
+        }
+
+        hand.splice(tileIdx, 1);
+        state.selectedIdx = -1;
+        state.consecutivePasses = 0;
+        sfxClack();
+        vibrate(16);
+
+        if (hand.length === 0) {
+          finishRound(who, 'domino');
+          return true;
+        }
+
+        state.turn = who === 'you' ? 'ai' : 'you';
+        renderAll();
+        saveState();
+
+        if (state.turn === 'ai' && !state.roundOver) {
+          scheduleAITurn();
+        }
+        return true;
+      }
+
+      function finishRound(winner, reason) {
+        state.roundOver = true;
+        state.aiThinking = false;
+        stats.played++;
+
+        const youPips = pipSum(state.youHand);
+        const aiPips = pipSum(state.aiHand);
+        let gained = 0;
+        let actualWinner = winner;
+
+        if (reason === 'domino') {
+          gained = winner === 'you' ? aiPips : youPips;
+        } else {
+          // Blocked (قفلة)
+          if (youPips < aiPips) {
+            actualWinner = 'you';
+            gained = aiPips - youPips;
+          } else if (aiPips < youPips) {
+            actualWinner = 'ai';
+            gained = youPips - aiPips;
+          } else {
+            actualWinner = 'draw';
+            gained = 0;
+          }
+        }
+
+        if (actualWinner === 'you') {
+          state.youScore += gained;
+          stats.roundsWon++;
+          if (gained > stats.bestRound) stats.bestRound = gained;
+        } else if (actualWinner === 'ai') {
+          state.aiScore += gained;
+        }
+
+        const target = state.settings.targetScore;
+        state.matchOver = state.youScore >= target || state.aiScore >= target;
+        if (state.matchOver && state.youScore >= target) {
+          stats.matchesWon++;
+        }
+
+        saveState();
+        renderAll();
+
+        if (actualWinner === 'you') {
+          sfxWin();
+          vibrate([40, 50, 80]);
+          launchConfetti();
+        }
+
+        document.getElementById('endEmoji').textContent = actualWinner === 'you' ? '🏆' : (actualWinner === 'draw' ? '🤝' : '🤖');
+        if (state.matchOver) {
+          document.getElementById('endTitle').textContent = state.youScore >= target ? 'مبروك! كسبت الماتش' : 'المعلم كسب الماتش';
+          document.getElementById('btnNextRound').textContent = 'ابدأ ماتش جديد';
+        } else {
+          document.getElementById('endTitle').textContent =
+            reason === 'block'
+              ? (actualWinner === 'you' ? 'قفلة لصالحك!' : (actualWinner === 'draw' ? 'قفلة تعادل!' : 'قفلة لصالح المعلم'))
+              : (actualWinner === 'you' ? 'دومينو! كسبت الدور' : 'المعلم قفل الدور');
+          document.getElementById('btnNextRound').textContent = 'الدور التالي';
+        }
+
+        document.getElementById('endSub').textContent =
+          actualWinner === 'draw'
+            ? `تعادل في القفلة (${youPips} نقطة لكل لاعب)`
+            : (actualWinner === 'you'
+              ? `كسبت +${gained} نقطة (مع المعلم ${aiPips} نقطة)`
+              : `المعلم كسب +${gained} نقطة (معاك ${youPips} نقطة)`);
+
+        document.getElementById('endYouScore').textContent = String(state.youScore);
+        document.getElementById('endAiScore').textContent = String(state.aiScore);
+        openModal('modalRoundEnd');
+      }
+
+      // ---------- AI Logic ----------
+      function chooseAIMove() {
+        const candidates = [];
+        state.aiHand.forEach((tile, idx) => {
+          const sides = getValidSides(tile);
+          sides.forEach((side) => candidates.push({ idx, tile, side }));
+        });
+        if (candidates.length === 0) return null;
+
+        const diff = state.settings.difficulty || 'medium';
+
+        // Easy: random legal move (with slight bias away from best move)
+        if (diff === 'easy') {
+          return candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
+        // Medium: shed heavy tiles & doubles
+        if (diff === 'medium') {
+          candidates.sort((x, y) => {
+            const sx = (x.tile.a + x.tile.b) + (x.tile.a === x.tile.b ? 4 : 0);
+            const sy = (y.tile.a + y.tile.b) + (y.tile.a === y.tile.b ? 4 : 0);
+            return sy - sx;
+          });
+          return candidates[0];
+        }
+
+        // Hard (معلم): count suits in hand + on board, shed heavy doubles, lock/control open ends
+        const handSuits = [0, 0, 0, 0, 0, 0, 0];
+        state.aiHand.forEach((t) => {
+          handSuits[t.a]++;
+          if (t.b !== t.a) handSuits[t.b]++;
+        });
+        const playedSuits = [0, 0, 0, 0, 0, 0, 0];
+        state.chain.forEach((t) => {
+          playedSuits[t.a]++;
+          if (t.b !== t.a) playedSuits[t.b]++;
+        });
+
+        let best = candidates[0];
+        let bestScore = -Infinity;
+        candidates.forEach((c) => {
+          const weight = c.tile.a + c.tile.b;
+          const isDouble = c.tile.a === c.tile.b ? 7 : 0;
+          const newEnd = c.side === 'left'
+            ? (c.tile.b === state.leftEnd ? c.tile.a : c.tile.b)
+            : (c.tile.a === state.rightEnd ? c.tile.b : c.tile.a);
+          const otherEnd = c.side === 'left' ? state.rightEnd : state.leftEnd;
+          // Prefer keeping suits AI holds, and creating hard-to-match ends (already heavily played on board)
+          const controlBonus = (handSuits[newEnd] - 1) * 4.5 + playedSuits[newEnd] * 2.2;
+          const pairEndsBonus = newEnd === otherEnd && handSuits[newEnd] >= 2 ? 5 : 0;
+          const sc = weight * 1.15 + isDouble + controlBonus + pairEndsBonus;
+          if (sc > bestScore) {
+            bestScore = sc;
+            best = c;
+          }
+        });
+        return best;
+      }
+
+      function scheduleAITurn() {
+        if (state.roundOver || state.turn !== 'ai') return;
+        state.aiThinking = true;
+        renderAll();
+
+        setTimeout(() => {
+          if (state.roundOver || state.turn !== 'ai') {
+            state.aiThinking = false;
+            return;
+          }
+          const move = chooseAIMove();
+          if (move) {
+            state.aiThinking = false;
+            placeTile('ai', move.idx, move.side);
+            return;
+          }
+
+          // AI needs to draw or pass
+          if (state.settings.rule === 'draw' && state.boneyard.length > 0) {
+            const drawn = state.boneyard.pop();
+            state.aiHand.push(drawn);
+            sfxDraw();
+            showToast('المعلم سحب ورقة من الكومة');
+            renderAll();
+            scheduleAITurn();
+            return;
+          }
+
+          // Pass
+          state.aiThinking = false;
+          state.consecutivePasses++;
+          showToast('المعلم عدّى دوره (باص)');
+          if (state.consecutivePasses >= 2) {
+            finishRound(null, 'block');
+            return;
+          }
+          state.turn = 'you';
+          renderAll();
+          saveState();
+        }, 620);
+      }
+
+      // ---------- Player Actions ----------
+      function onHandTileTap(idx) {
+        if (state.roundOver || state.turn !== 'you' || state.aiThinking) return;
+        const tile = state.youHand[idx];
+        const sides = getValidSides(tile);
+        if (sides.length === 0) {
+          showToast('الورقة دي مش ماشية مع الأطراف');
+          return;
+        }
+        if (sides.length === 1) {
+          placeTile('you', idx, sides[0]);
+        } else {
+          state.selectedIdx = state.selectedIdx === idx ? -1 : idx;
+          renderAll();
+        }
+      }
+
+      function onDrawOrPass() {
+        if (state.roundOver || state.turn !== 'you' || state.aiThinking) return;
+        if (hasPlayable(state.youHand)) {
+          showToast('معاك ورق يمشي — العب ورقة الأول');
+          return;
+        }
+
+        if (state.settings.rule === 'draw' && state.boneyard.length > 0) {
+          const drawn = state.boneyard.pop();
+          state.youHand.push(drawn);
+          sfxDraw();
+          vibrate(10);
+          renderAll();
+          saveState();
+          return;
+        }
+
+        // Pass
+        state.consecutivePasses++;
+        showToast('عدّيت دورك (باص)');
+        if (state.consecutivePasses >= 2) {
+          finishRound(null, 'block');
+          return;
+        }
+        state.turn = 'ai';
+        renderAll();
+        saveState();
+        scheduleAITurn();
+      }
+
+      function startRound(resetMatch) {
+        if (resetMatch) {
+          state.youScore = 0;
+          state.aiScore = 0;
+          state.matchOver = false;
+        }
+        const deck = createFullSet();
+        state.youHand = deck.slice(0, 7);
+        state.aiHand = deck.slice(7, 14);
+        state.boneyard = deck.slice(14);
+        state.chain = [];
+        state.anchorIdx = 0;
+        state.leftEnd = null;
+        state.rightEnd = null;
+        state.selectedIdx = -1;
+        state.roundOver = false;
+        state.consecutivePasses = 0;
+        state.aiThinking = false;
+
+        // Who starts? Highest double, else highest sum
+        const rankHand = (hand) => {
+          let bestD = -1;
+          let bestS = -1;
+          hand.forEach((t) => {
+            if (t.a === t.b && t.a > bestD) bestD = t.a;
+            if (t.a + t.b > bestS) bestS = t.a + t.b;
+          });
+          return bestD >= 0 ? 100 + bestD : bestS;
+        };
+
+        state.turn = rankHand(state.youHand) >= rankHand(state.aiHand) ? 'you' : 'ai';
+        closeAllModals();
+        renderAll();
+        saveState();
+
+        if (state.turn === 'ai') {
+          showToast('المعلم معاه أعلى دبل وبيبدأ الدور');
+          scheduleAITurn();
+        } else {
+          showToast('دورك تبدأ اللعب!');
+        }
+      }
+
+      // ---------- Canvas Domino Chain Renderer (True Edge-to-Edge Realistic Layout) ----------
+      let endHitTargets = { left: null, right: null };
+
+      function drawPipGroup(c, x, y, w, h, val, pipColor) {
+        const pts = PIP_MAP[val] || [];
+        const r = Math.max(2.1, Math.min(w, h) * 0.125);
+        pts.forEach((pos) => {
+          const col = pos % 3;
+          const row = Math.floor(pos / 3);
+          const px = x + (col + 0.5) * (w / 3);
+          const py = y + (row + 0.5) * (h / 3);
+          // Carved pip shadow + crisp dot
+          c.fillStyle = pipColor;
+          c.beginPath();
+          c.arc(px, py, r, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = 'rgba(255,255,255,0.22)';
+          c.beginPath();
+          c.arc(px - r * 0.25, py - r * 0.25, r * 0.32, 0, Math.PI * 2);
+          c.fill();
+        });
+      }
+
+      function roundRectPath(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function drawDominoOnCanvas(c, x, y, w, h, val1, val2, vertical, highlight) {
+        c.save();
+        c.translate(x, y);
+
+        // Soft table drop shadow
+        c.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        roundRectPath(c, -w / 2 + 2, -h / 2 + 4, w, h, 6);
+        c.fill();
+
+        // 3D ivory thickness base
+        c.fillStyle = '#cfc5b4';
+        roundRectPath(c, -w / 2, -h / 2 + 2, w, h, 6);
+        c.fill();
+
+        // Main glossy ivory top face
+        const grad = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.55, '#faf5ea');
+        grad.addColorStop(1, '#ede4d3');
+        c.fillStyle = grad;
+        roundRectPath(c, -w / 2, -h / 2, w, h, 6);
+        c.fill();
+
+        // Outer border
+        c.lineWidth = highlight ? 2.4 : 1.1;
+        c.strokeStyle = highlight ? '#38bdf8' : '#b8ad99';
+        c.stroke();
+
+        // Inner bevel rim
+        c.lineWidth = 0.8;
+        c.strokeStyle = 'rgba(255,255,255,0.75)';
+        roundRectPath(c, -w / 2 + 1.5, -h / 2 + 1.5, w - 3, h - 3, 5);
+        c.stroke();
+
+        // Center divider groove + brass spinner pin
+        c.strokeStyle = '#9e927d';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        if (vertical) {
+          c.moveTo(-w / 2 + 4, 0);
+          c.lineTo(w / 2 - 4, 0);
+          c.stroke();
+          drawPipGroup(c, -w / 2 + 3, -h / 2 + 3, w - 6, h / 2 - 6, val1, '#111827');
+          drawPipGroup(c, -w / 2 + 3, 3, w - 6, h / 2 - 6, val2, '#111827');
+        } else {
+          c.moveTo(0, -h / 2 + 4);
+          c.lineTo(0, h / 2 - 4);
+          c.stroke();
+          drawPipGroup(c, -w / 2 + 3, -h / 2 + 3, w / 2 - 6, h - 6, val1, '#111827');
+          drawPipGroup(c, 3, -h / 2 + 3, w / 2 - 6, h - 6, val2, '#111827');
+        }
+
+        // Brass center spinner pin
+        c.fillStyle = '#d4a13e';
+        c.beginPath();
+        c.arc(0, 0, 2.2, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = '#8a641b';
+        c.lineWidth = 0.6;
+        c.stroke();
+
+        c.restore();
+      }
+
+      function computeChainLayout() {
+        const n = state.chain.length;
+        if (n === 0) return { items: [], leftTip: null, rightTip: null };
+
+        const LONG = 68;
+        const SHORT = 34;
+        const SEAM = 1.5;
+        const MAX_X = 148;
+
+        const anchor = Math.max(0, Math.min(n - 1, state.anchorIdx));
+        const items = [];
+
+        // Place anchor at center (0, 0)
+        const aTile = state.chain[anchor];
+        const aDouble = aTile.a === aTile.b;
+        const aW = aDouble ? SHORT : LONG;
+        const aH = aDouble ? LONG : SHORT;
+
+        items.push({
+          idx: anchor,
+          x: 0,
+          y: 0,
+          w: aW,
+          h: aH,
+          vertical: aDouble,
+          v1: aTile.a,
+          v2: aTile.b
+        });
+
+        // Helper to lay out one branch flush edge-to-edge with clean 90-degree L-turns
+        function layoutBranch(indices, initialDir, turnSign) {
+          // turnSign: +1 = turns DOWN (right branch), -1 = turns UP (left branch)
+          let dir = initialDir; // 'R' or 'L'
+          let prev = items[0];
+          let justTurned = false;
+          let tip = {
+            x: initialDir === 'R' ? prev.x + prev.w / 2 : prev.x - prev.w / 2,
+            y: prev.y,
+            dir: initialDir
+          };
+
+          for (let k = 0; k < indices.length; k++) {
+            const idx = indices[k];
+            const tile = state.chain[idx];
+            const isDouble = tile.a === tile.b;
+            // Incoming half touches previous tile; outgoing half is the new open end
+            const inVal = turnSign > 0 ? tile.a : tile.b;
+            const outVal = turnSign > 0 ? tile.b : tile.a;
+
+            let x, y, w, h, vertical, v1, v2;
+
+            const needTurn = !justTurned && (
+              (dir === 'R' && prev.x + prev.w / 2 > MAX_X) ||
+              (dir === 'L' && prev.x - prev.w / 2 < -MAX_X)
+            );
+
+            if (needTurn) {
+              // Place a vertical corner tile flush against the end half of prev
+              vertical = true;
+              w = SHORT;
+              h = LONG;
+              if (dir === 'R') {
+                x = prev.x + prev.w / 2 - SHORT / 2;
+              } else {
+                x = prev.x - prev.w / 2 + SHORT / 2;
+              }
+              y = prev.y + turnSign * (prev.h / 2 + SEAM + h / 2);
+              v1 = turnSign > 0 ? inVal : outVal;
+              v2 = turnSign > 0 ? outVal : inVal;
+
+              dir = dir === 'R' ? 'L' : 'R';
+              justTurned = true;
+              tip = {
+                x: dir === 'R' ? x + w / 2 : x - w / 2,
+                y: y + turnSign * (h / 2 - SHORT / 2),
+                dir
+              };
+            } else if (justTurned) {
+              // Exit the vertical corner tile horizontally from its far end, flush edge-to-edge
+              vertical = isDouble;
+              w = isDouble ? SHORT : LONG;
+              h = isDouble ? LONG : SHORT;
+              y = prev.y + turnSign * (prev.h / 2 - SHORT / 2);
+              if (dir === 'R') {
+                x = prev.x + prev.w / 2 + SEAM + w / 2;
+                v1 = inVal;
+                v2 = outVal;
+              } else {
+                x = prev.x - prev.w / 2 - SEAM - w / 2;
+                v1 = outVal;
+                v2 = inVal;
+              }
+              justTurned = false;
+              tip = {
+                x: dir === 'R' ? x + w / 2 : x - w / 2,
+                y,
+                dir
+              };
+            } else {
+              // Continue horizontally flush edge-to-edge
+              vertical = isDouble;
+              w = isDouble ? SHORT : LONG;
+              h = isDouble ? LONG : SHORT;
+              y = prev.y;
+              if (dir === 'R') {
+                x = prev.x + prev.w / 2 + SEAM + w / 2;
+                v1 = inVal;
+                v2 = outVal;
+              } else {
+                x = prev.x - prev.w / 2 - SEAM - w / 2;
+                v1 = outVal;
+                v2 = inVal;
+              }
+              tip = {
+                x: dir === 'R' ? x + w / 2 : x - w / 2,
+                y,
+                dir
+              };
+            }
+
+            const placed = { idx, x, y, w, h, vertical, v1, v2 };
+            items.push(placed);
+            prev = placed;
+          }
+          return tip;
+        }
+
+        const rightIndices = [];
+        for (let i = anchor + 1; i < n; i++) rightIndices.push(i);
+        const leftIndices = [];
+        for (let i = anchor - 1; i >= 0; i--) leftIndices.push(i);
+
+        const rightTip = layoutBranch(rightIndices, 'R', +1);
+        const leftTip = layoutBranch(leftIndices, 'L', -1);
+
+        return { items, leftTip, rightTip };
+      }
+
+      function renderBoardCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        endHitTargets = { left: null, right: null };
+
+        const n = state.chain.length;
+        if (n === 0) {
+          ctx.fillStyle = 'rgba(255,255,255,0.28)';
+          ctx.font = '700 14px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('اضغط على أي ورقة من يدك لبدء الدور', rect.width / 2, rect.height / 2);
+          return;
+        }
+
+        const { items, leftTip, rightTip } = computeChainLayout();
+
+        // Bounding box including open-end tips
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        items.forEach((p) => {
+          minX = Math.min(minX, p.x - p.w / 2);
+          maxX = Math.max(maxX, p.x + p.w / 2);
+          minY = Math.min(minY, p.y - p.h / 2);
+          maxY = Math.max(maxY, p.y + p.h / 2);
+        });
+        // Add small breathing margin for end badges
+        minX -= 22; maxX += 22; minY -= 22; maxY += 22;
+
+        const bw = Math.max(1, maxX - minX);
+        const bh = Math.max(1, maxY - minY);
+        const availW = rect.width - 20;
+        const availH = rect.height - 64;
+        const scale = Math.min(1.18, Math.max(0.42, Math.min(availW / bw, availH / bh)));
+
+        const cx = rect.width / 2;
+        const cy = rect.height / 2 + 8;
+        const midX = minX + bw / 2;
+        const midY = minY + bh / 2;
+
+        const toScreen = (vx, vy) => ({
+          sx: cx + (vx - midX) * scale,
+          sy: cy + (vy - midY) * scale
+        });
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+        ctx.translate(-midX, -midY);
+
+        const highlightEnds = state.selectedIdx !== -1;
+        items.forEach((p) => {
+          const isEndTile = p.idx === 0 || p.idx === n - 1;
+          drawDominoOnCanvas(ctx, p.x, p.y, p.w, p.h, p.v1, p.v2, p.vertical, highlightEnds && isEndTile);
+        });
+
+        // Draw clear glowing open-end markers (and tappable targets when choosing a side)
+        function drawEndBadge(tip, val, sideKey) {
+          if (!tip) return;
+          const offset = tip.dir === 'R' ? 16 : -16;
+          const bx = tip.x + offset;
+          const by = tip.y;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(bx, by, highlightEnds ? 15 : 11, 0, Math.PI * 2);
+          ctx.fillStyle = highlightEnds ? 'rgba(56, 189, 248, 0.92)' : 'rgba(15, 23, 42, 0.78)';
+          ctx.fill();
+          ctx.lineWidth = highlightEnds ? 2.4 : 1.5;
+          ctx.strokeStyle = highlightEnds ? '#ffffff' : 'rgba(245, 158, 11, 0.85)';
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = highlightEnds ? '900 14px system-ui, sans-serif' : '800 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(val), bx, by + 0.5);
+          ctx.restore();
+
+          const sc = toScreen(bx, by);
+          endHitTargets[sideKey] = { x: sc.sx, y: sc.sy, r: Math.max(26, 22 * scale) };
+        }
+
+        drawEndBadge(leftTip, state.leftEnd, 'left');
+        drawEndBadge(rightTip, state.rightEnd, 'right');
+
+        ctx.restore();
+      }
+
+      // ---------- DOM Hand & HUD Renderer ----------
+      function buildHandPipHalf(val) {
+        const pts = new Set(PIP_MAP[val] || []);
+        let html = '<div class="dom-half">';
+        for (let i = 0; i < 9; i++) {
+          html += pts.has(i) ? '<span class="pip"></span>' : '<span></span>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function renderAll() {
+        document.body.setAttribute('data-theme', state.settings.theme);
+        const diffNames = { easy: 'سهل', medium: 'متوسط', hard: 'صعب (معلم)' };
+        const diffLbl = diffNames[state.settings.difficulty] || 'متوسط';
+        document.getElementById('modeSubtitle').textContent =
+          `${state.settings.rule === 'draw' ? 'سحب' : 'قفل'} • ${diffLbl} • هدف ${state.settings.targetScore} ▾`;
+        document.getElementById('aiName').textContent =
+          state.settings.difficulty === 'hard' ? '🤖 المعلم' : (state.settings.difficulty === 'easy' ? '🤖 مبتدئ' : '🤖 الكمبيوتر');
+
+        document.getElementById('youScore').textContent = String(state.youScore);
+        document.getElementById('aiScore').textContent = String(state.aiScore);
+        document.getElementById('youCount').textContent = `${state.youHand.length} ورقات`;
+        document.getElementById('aiCount').textContent = `${state.aiHand.length} ورقات`;
+        document.getElementById('boneCount').textContent = String(state.boneyard.length);
+
+        document.getElementById('youName').classList.toggle('active', state.turn === 'you' && !state.roundOver);
+        document.getElementById('aiName').classList.toggle('active', state.turn === 'ai' && !state.roundOver);
+
+        if (state.roundOver) {
+          turnBannerEl.textContent = 'انتهى الدور';
+        } else if (state.aiThinking) {
+          turnBannerEl.textContent = 'المعلم بيفكر في لعبته...';
+        } else {
+          turnBannerEl.textContent = state.selectedIdx !== -1 ? 'اختر الطرف اللي عايز تلعب عليه' : 'دورك — اختار ورقة مناسبة';
+        }
+
+        const endsTxt = state.chain.length === 0 ? 'الأطراف: أي ورقة' : `الأطراف: ${state.leftEnd} | ${state.rightEnd}`;
+        document.getElementById('openEndsLabel').textContent = endsTxt;
+
+        // End picker
+        const showPicker = state.selectedIdx !== -1 && state.turn === 'you' && !state.roundOver;
+        endPickerEl.classList.toggle('visible', showPicker);
+        if (showPicker) {
+          document.getElementById('leftEndVal').textContent = String(state.leftEnd);
+          document.getElementById('rightEndVal').textContent = String(state.rightEnd);
+        }
+
+        // Draw / Pass button state
+        const youCanPlay = hasPlayable(state.youHand);
+        const canDraw = state.settings.rule === 'draw' && state.boneyard.length > 0;
+        btnDrawPassEl.textContent = canDraw ? `اسحب ورقة (${state.boneyard.length})` : 'عدّي الدور (باص)';
+        btnDrawPassEl.disabled = state.roundOver || state.turn !== 'you' || state.aiThinking || youCanPlay;
+
+        // Hand tiles (all visible simultaneously — wrap cleanly into 2 compact rows if > 7)
+        handTrayEl.classList.toggle('compact', state.youHand.length > 7);
+        handTrayEl.innerHTML = '';
+        state.youHand.forEach((tile, idx) => {
+          const playable = state.turn === 'you' && !state.roundOver && !state.aiThinking && getValidSides(tile).length > 0;
+          const el = document.createElement('div');
+          el.className = 'dom-tile' + (playable ? ' playable' : ' disabled') + (state.selectedIdx === idx ? ' selected' : '');
+          el.innerHTML = buildHandPipHalf(tile.a) + '<div class="dom-divider"></div>' + buildHandPipHalf(tile.b);
+          el.addEventListener('click', () => onHandTileTap(idx));
+          handTrayEl.appendChild(el);
+        });
+
+        // Settings UI
+        document.getElementById('iconSoundOn').style.display = state.settings.sound ? '' : 'none';
+        document.getElementById('iconSoundOff').style.display = state.settings.sound ? 'none' : '';
+        document.getElementById('swSound').classList.toggle('on', state.settings.sound);
+        document.getElementById('swHaptic').classList.toggle('on', state.settings.haptic);
+        document.querySelectorAll('[data-diff-set]').forEach((b) => b.classList.toggle('active', b.dataset.diffSet === (state.settings.difficulty || 'medium')));
+        document.querySelectorAll('[data-rule-set]').forEach((b) => b.classList.toggle('active', b.dataset.ruleSet === state.settings.rule));
+        document.querySelectorAll('[data-target-set]').forEach((b) => b.classList.toggle('active', Number(b.dataset.targetSet) === state.settings.targetScore));
+        document.querySelectorAll('[data-theme-set]').forEach((b) => b.classList.toggle('active', b.dataset.themeSet === state.settings.theme));
+
+        renderBoardCanvas();
+      }
+
+      // ---------- Persistence ----------
+      function saveState() {
+        try {
+          const payload = {
+            chain: state.chain,
+            anchorIdx: state.anchorIdx,
+            leftEnd: state.leftEnd,
+            rightEnd: state.rightEnd,
+            youHand: state.youHand,
+            aiHand: state.aiHand,
+            boneyard: state.boneyard,
+            turn: state.turn,
+            youScore: state.youScore,
+            aiScore: state.aiScore,
+            roundOver: state.roundOver,
+            matchOver: state.matchOver,
+            consecutivePasses: state.consecutivePasses,
+            settings: state.settings
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+        } catch (_) {}
+      }
+
+      function loadState() {
+        try {
+          const rs = localStorage.getItem(STATS_KEY);
+          if (rs) stats = Object.assign(stats, JSON.parse(rs));
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const s = JSON.parse(raw);
+          if (!s || !Array.isArray(s.youHand)) return false;
+          state.chain = s.chain || [];
+          state.anchorIdx = typeof s.anchorIdx === 'number' ? s.anchorIdx : Math.floor(state.chain.length / 2);
+          state.leftEnd = s.leftEnd;
+          state.rightEnd = s.rightEnd;
+          state.youHand = s.youHand;
+          state.aiHand = s.aiHand || [];
+          state.boneyard = s.boneyard || [];
+          state.turn = s.turn || 'you';
+          state.youScore = s.youScore || 0;
+          state.aiScore = s.aiScore || 0;
+          state.roundOver = !!s.roundOver;
+          state.matchOver = !!s.matchOver;
+          state.consecutivePasses = s.consecutivePasses || 0;
+          if (s.settings) state.settings = Object.assign(state.settings, s.settings);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // ---------- Modals & Confetti ----------
+      function openModal(id) {
+        if (id === 'modalStats') {
+          document.getElementById('stMatchesWon').textContent = String(stats.matchesWon);
+          document.getElementById('stRoundsWon').textContent = String(stats.roundsWon);
+          document.getElementById('stPlayed').textContent = String(stats.played);
+          document.getElementById('stBestRound').textContent = String(stats.bestRound);
+        }
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+      }
+
+      function launchConfetti() {
+        const c = document.getElementById('confettiCanvas');
+        const g = c.getContext('2d');
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const colors = ['#f59e0b', '#34d399', '#38bdf8', '#ef4444', '#ffffff'];
+        const parts = Array.from({ length: 85 }, () => ({
+          x: Math.random() * c.width,
+          y: -20 - Math.random() * 120,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4.5,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        let frames = 0;
+        function tick() {
+          g.clearRect(0, 0, c.width, c.height);
+          parts.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06;
+            p.rot += p.vrot;
+            g.save();
+            g.translate(p.x, p.y);
+            g.rotate(p.rot);
+            g.fillStyle = p.color;
+            g.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            g.restore();
+          });
+          frames++;
+          if (frames < 135) requestAnimationFrame(tick);
+          else g.clearRect(0, 0, c.width, c.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // ---------- Events ----------
+      function bindEvents() {
+        btnDrawPassEl.addEventListener('click', onDrawOrPass);
+
+        document.getElementById('btnPlayLeft').addEventListener('click', () => {
+          if (state.selectedIdx !== -1) placeTile('you', state.selectedIdx, 'left');
+        });
+        document.getElementById('btnPlayRight').addEventListener('click', () => {
+          if (state.selectedIdx !== -1) placeTile('you', state.selectedIdx, 'right');
+        });
+
+        document.getElementById('btnHint').addEventListener('click', () => {
+          if (state.roundOver || state.turn !== 'you') return;
+          let bestIdx = -1;
+          let bestW = -1;
+          state.youHand.forEach((t, i) => {
+            if (getValidSides(t).length > 0 && t.a + t.b > bestW) {
+              bestW = t.a + t.b;
+              bestIdx = i;
+            }
+          });
+          if (bestIdx >= 0) {
+            const t = state.youHand[bestIdx];
+            showToast(`تلميح: العب ورقة [${t.a} | ${t.b}]`);
+            state.selectedIdx = bestIdx;
+            renderAll();
+          } else {
+            showToast(state.settings.rule === 'draw' && state.boneyard.length > 0 ? 'تلميح: اسحب من الكومة' : 'تلميح: عدّي الدور (باص)');
+          }
+        });
+
+        document.getElementById('btnNewMatch').addEventListener('click', () => startRound(true));
+        document.getElementById('btnNextRound').addEventListener('click', () => startRound(state.matchOver));
+
+        document.getElementById('btnSound').addEventListener('click', () => {
+          state.settings.sound = !state.settings.sound;
+          renderAll();
+          saveState();
+        });
+        document.getElementById('btnStats').addEventListener('click', () => openModal('modalStats'));
+        document.getElementById('btnSettings').addEventListener('click', () => openModal('modalSettings'));
+
+        document.querySelectorAll('[data-rule-set]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.settings.rule = b.dataset.ruleSet;
+            saveState();
+            startRound(true);
+          });
+        });
+        document.querySelectorAll('[data-target-set]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.settings.targetScore = Number(b.dataset.targetSet);
+            renderAll();
+            saveState();
+          });
+        });
+        document.querySelectorAll('[data-theme-set]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.settings.theme = b.dataset.themeSet;
+            renderAll();
+            saveState();
+          });
+        });
+
+        document.getElementById('modeSubtitle').addEventListener('click', () => openModal('modalSettings'));
+        document.querySelectorAll('[data-diff-set]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.settings.difficulty = b.dataset.diffSet;
+            renderAll();
+            saveState();
+            const names = { easy: 'سهل', medium: 'متوسط', hard: 'صعب (معلم)' };
+            showToast('تم ضبط المستوى: ' + names[state.settings.difficulty]);
+          });
+        });
+        document.getElementById('swSound').addEventListener('click', () => {
+          state.settings.sound = !state.settings.sound;
+          renderAll();
+          saveState();
+        });
+        document.getElementById('swHaptic').addEventListener('click', () => {
+          state.settings.haptic = !state.settings.haptic;
+          renderAll();
+          saveState();
+        });
+
+        document.getElementById('btnResetStats').addEventListener('click', () => {
+          stats = { matchesWon: 0, roundsWon: 0, played: 0, bestRound: 0 };
+          saveState();
+          openModal('modalStats');
+          showToast('تم تصفير الإحصائيات');
+        });
+
+        document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeAllModals));
+        document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+          bg.addEventListener('click', (e) => {
+            if (e.target === bg && bg.id !== 'modalRoundEnd') closeAllModals();
+          });
+        });
+
+        canvas.addEventListener('click', (e) => {
+          if (state.selectedIdx === -1 || state.turn !== 'you' || state.roundOver) return;
+          const rect = canvas.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+          if (endHitTargets.left && Math.hypot(px - endHitTargets.left.x, py - endHitTargets.left.y) <= endHitTargets.left.r) {
+            placeTile('you', state.selectedIdx, 'left');
+          } else if (endHitTargets.right && Math.hypot(px - endHitTargets.right.x, py - endHitTargets.right.y) <= endHitTargets.right.r) {
+            placeTile('you', state.selectedIdx, 'right');
+          }
+        });
+
+        window.addEventListener('resize', renderBoardCanvas);
+      }
+
+      window.addEventListener('load', () => {
+        bindEvents();
+        const loaded = loadState();
+        if (!loaded || state.roundOver) {
+          startRound(true);
+        } else {
+          renderAll();
+          if (state.turn === 'ai') scheduleAITurn();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

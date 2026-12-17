@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#03140c" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>سوليتير برو — Galaxy A26 Edition</title>
+  <style>
+    :root {
+      --bg: #020c07;
+      --felt-top: #041c11;
+      --felt-bot: #010805;
+      --surface: #0a1f16;
+      --surface-2: #112e21;
+      --surface-3: #1b4332;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-strong: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-glow: rgba(16, 185, 129, 0.4);
+      --slot-bg: rgba(255, 255, 255, 0.05);
+      --slot-border: rgba(255, 255, 255, 0.16);
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --card-red: #dc2626;
+      --card-black: #0f172a;
+      --card-back-1: #0f766e;
+      --card-back-2: #115e59;
+      --card-back-accent: #2dd4bf;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+    }
+
+    body[data-theme="midnight"] {
+      --bg: #050a18;
+      --felt-top: #0b1630;
+      --felt-bot: #040814;
+      --surface: #111c36;
+      --surface-2: #1a294d;
+      --surface-3: #2a3f70;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-glow: rgba(56, 189, 248, 0.38);
+      --card-back-1: #1d4ed8;
+      --card-back-2: #1e3a8a;
+      --card-back-accent: #60a5fa;
+    }
+
+    body[data-theme="classic"] {
+      --bg: #0e4a2b;
+      --felt-top: #14633a;
+      --felt-bot: #0a3820;
+      --surface: #0b3d23;
+      --surface-2: #125231;
+      --surface-3: #1d6f45;
+      --accent: #fbbf24;
+      --accent-strong: #d97706;
+      --accent-soft: rgba(251, 191, 36, 0.2);
+      --accent-glow: rgba(251, 191, 36, 0.38);
+      --card-back-1: #b91c1c;
+      --card-back-2: #7f1d1d;
+      --card-back-accent: #fca5a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: radial-gradient(circle at 50% 18%, var(--felt-top), var(--felt-bot) 78%);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 8px 10px;
+      gap: 7px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-3);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Stats Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--surface-3);
+      border-radius: 12px;
+      padding: 6px 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .st-item .lbl {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .st-item .val {
+      font-size: 0.92rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    /* Playfield (LTR for standard Solitaire layout) */
+    .table-area {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      direction: ltr;
+      position: relative;
+    }
+
+    .top-piles {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .tableau-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+    }
+
+    .pile-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 7.2;
+      border-radius: 7px;
+      background: var(--slot-bg);
+      border: 1.5px dashed var(--slot-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pile-slot.stock-slot {
+      border-style: solid;
+    }
+
+    .pile-slot.waste-slot {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .pile-slot.spacer {
+      border: none;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .tableau-col {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tableau-base {
+      width: 100%;
+      aspect-ratio: 5 / 7.2;
+      border-radius: 7px;
+      background: var(--slot-bg);
+      border: 1.5px dashed var(--slot-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.16);
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* Cards */
+    .card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      aspect-ratio: 5 / 7.2;
+      border-radius: 7px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+      cursor: pointer;
+      touch-action: none;
+      transition: box-shadow 0.12s ease, transform 0.12s ease;
+      overflow: hidden;
+    }
+
+    .card.face-down {
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0 4px, transparent 4px 8px),
+        linear-gradient(145deg, var(--card-back-1), var(--card-back-2));
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .card.face-down::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 4px;
+      border: 1px solid var(--card-back-accent);
+      opacity: 0.55;
+    }
+
+    .card.red { color: var(--card-red); }
+    .card.black { color: var(--card-black); }
+
+    .card.selected {
+      box-shadow: 0 0 0 2.5px #fbbf24, 0 8px 18px rgba(251, 191, 36, 0.45);
+      z-index: 40 !important;
+    }
+
+    .card.hint-glow, .pile-slot.hint-glow, .tableau-base.hint-glow {
+      box-shadow: 0 0 0 2.5px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.75) !important;
+      animation: pulseHint 0.8s ease infinite alternate;
+    }
+
+    @keyframes pulseHint {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .card-top {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      right: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .card-rank {
+      font-size: clamp(0.74rem, 3.3vw, 0.96rem);
+      letter-spacing: -0.5px;
+    }
+
+    .card-suit-sm {
+      font-size: clamp(0.7rem, 3.1vw, 0.9rem);
+    }
+
+    .card-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 12px;
+      font-size: clamp(1.35rem, 6vw, 1.9rem);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .card-center.court {
+      font-size: clamp(1.15rem, 5vw, 1.55rem);
+      font-weight: 900;
+    }
+
+    /* Floating Drag Layer */
+    .drag-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    .drag-layer .card {
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Auto-Complete Floating Banner */
+    .autocomplete-btn {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.5);
+      cursor: pointer;
+      display: none;
+      z-index: 45;
+      direction: rtl;
+      white-space: nowrap;
+      animation: bounceUp 0.9s ease infinite alternate;
+    }
+
+    .autocomplete-btn.visible { display: inline-flex; align-items: center; gap: 6px; }
+
+    @keyframes bounceUp {
+      from { transform: translateX(-50%) translateY(0); }
+      to { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    /* Bottom Action Bar */
+    .bottom-tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: var(--surface);
+      border: 1px solid var(--surface-3);
+      border-radius: 12px;
+      padding: 8px 4px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tool-btn:active { transform: scale(0.94); }
+    .tool-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 52px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 95;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--surface-3);
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      box-shadow: var(--shadow);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(22px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 { font-size: 1.05rem; font-weight: 800; }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .chip-row.two { grid-template-columns: repeat(2, 1fr); }
+
+    .chip-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--surface-3);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chip-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--surface-2);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .switch {
+      width: 44px;
+      height: 25px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      position: relative;
+      border: none;
+      cursor: pointer;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch.on { background: var(--accent); }
+    .switch.on::after { transform: translateX(19px); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .stat-box .val {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .stat-box .lbl { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+    .secondary-btn {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--surface-3);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body data-theme="amoled">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="drag-layer" id="dragLayer"></div>
+
+  <main class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">♠</div>
+        <div class="brand-text">
+          <h1>سوليتير برو</h1>
+          <small>نسخة Galaxy A26</small>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btnSound" title="الصوت" aria-label="تبديل الصوت">
+          <svg id="iconSoundOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+        <button class="icon-btn" id="btnStats" title="الإحصائيات" aria-label="الإحصائيات">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="الإعدادات" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Bar -->
+    <section class="status-strip">
+      <div class="st-item">
+        <div class="lbl">النقاط</div>
+        <div class="val" id="scoreVal">0</div>
+      </div>
+      <div class="st-item">
+        <div class="lbl">الحركات</div>
+        <div class="val" id="movesVal">0</div>
+      </div>
+      <div class="st-item">
+        <div class="lbl">الوقت</div>
+        <div class="val" id="timeVal">00:00</div>
+      </div>
+    </section>
+
+    <!-- Card Table -->
+    <section class="table-area" id="tableArea">
+      <div class="top-piles" id="topPiles">
+        <div class="pile-slot stock-slot" id="stockPile" title="سحب ورقة">↻</div>
+        <div class="pile-slot waste-slot" id="wastePile"></div>
+        <div class="pile-slot spacer"></div>
+        <div class="pile-slot foundation-slot" data-f="0">♠</div>
+        <div class="pile-slot foundation-slot" data-f="1">♥</div>
+        <div class="pile-slot foundation-slot" data-f="2">♦</div>
+        <div class="pile-slot foundation-slot" data-f="3">♣</div>
+      </div>
+
+      <div class="tableau-row" id="tableauRow"></div>
+
+      <button class="autocomplete-btn" id="btnAutoComplete">✨ إكمال تلقائي</button>
+    </section>
+
+    <!-- Bottom Controls -->
+    <footer class="bottom-tools">
+      <button class="tool-btn" id="btnUndo">
+        <svg viewBox="0 0 24 24"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+        <span>تراجع</span>
+      </button>
+      <button class="tool-btn" id="btnHint">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>
+        <span>تلميح</span>
+      </button>
+      <button class="tool-btn" id="btnDrawMode">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="16" rx="2"></rect><path d="M16 8h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9"></path></svg>
+        <span id="drawModeLabel">سحب 1</span>
+      </button>
+      <button class="tool-btn" id="btnNewGame">
+        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        <span>لعبة جديدة</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="modalSettings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>الإعدادات والمظهر</h3>
+        <button class="close-btn" data-close="modalSettings">✕</button>
+      </div>
+      <div style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">مظهر الطاولة</div>
+      <div class="chip-row">
+        <button class="chip-btn" data-theme-set="amoled">AMOLED أخضر</button>
+        <button class="chip-btn" data-theme-set="midnight">أزرق ليلي</button>
+        <button class="chip-btn" data-theme-set="classic">كلاسيك كازينو</button>
+      </div>
+
+      <div style="font-size:0.8rem;color:var(--text-muted);font-weight:700;margin-top:14px;">نظام السحب</div>
+      <div class="chip-row two">
+        <button class="chip-btn" data-draw-set="1">سحب ورقة (سهل)</button>
+        <button class="chip-btn" data-draw-set="3">سحب 3 ورقات (احترافي)</button>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="toggle-row">
+          <span>نقل تلقائي بضغطة واحدة</span>
+          <button class="switch on" id="swSmartTap" aria-label="نقل تلقائي"></button>
+        </div>
+        <div class="toggle-row">
+          <span>المؤثرات الصوتية</span>
+          <button class="switch on" id="swSound" aria-label="تفعيل الصوت"></button>
+        </div>
+        <div class="toggle-row" style="border-bottom:none;">
+          <span>اهتزاز اللمس (Haptics)</span>
+          <button class="switch on" id="swHaptic" aria-label="تفعيل الاهتزاز"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div class="modal-backdrop" id="modalStats">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>إحصائيات سوليتير</h3>
+        <button class="close-btn" data-close="modalStats">✕</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="val" id="stPlayed">0</div><div class="lbl">ألعاب ملعوبة</div></div>
+        <div class="stat-box"><div class="val" id="stWon">0</div><div class="lbl">مرات الفوز</div></div>
+        <div class="stat-box"><div class="val" id="stBestScore">0</div><div class="lbl">أعلى نقاط</div></div>
+        <div class="stat-box"><div class="val" id="stBestTime">--:--</div><div class="lbl">أسرع فوز</div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="btnResetStats">تصفير الإحصائيات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div class="modal-backdrop" id="modalWin">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2.6rem;margin-bottom:6px;">🏆</div>
+      <h3 style="font-size:1.3rem;margin-bottom:6px;">مبروك! كسبت الجولة</h3>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:14px;">أداء ممتاز — جمعت كل الأوراق بنجاح</p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="val" id="winScore">0</div><div class="lbl">النقاط</div></div>
+        <div class="stat-box"><div class="val" id="winTime">00:00</div><div class="lbl">الوقت</div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btnWinNew">لعبة جديدة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'solitaire_a26_v1';
+      const STATS_KEY = 'solitaire_a26_stats_v1';
+
+      const SUITS = [
+        { id: 'spades', sym: '♠', color: 'black' },
+        { id: 'hearts', sym: '♥', color: 'red' },
+        { id: 'diamonds', sym: '♦', color: 'red' },
+        { id: 'clubs', sym: '♣', color: 'black' }
+      ];
+      const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+
+      const state = {
+        stock: [],
+        waste: [],
+        foundations: [[], [], [], []],
+        tableau: [[], [], [], [], [], [], []],
+        score: 0,
+        moves: 0,
+        seconds: 0,
+        won: false,
+        drawCount: 1,
+        selected: null, // { zone: 'waste'|'tableau'|'foundation', pileIdx, cardIdx }
+        history: [],
+        autoCompleting: false,
+        settings: {
+          theme: 'amoled',
+          sound: true,
+          haptic: true,
+          smartTap: true
+        }
+      };
+
+      let stats = {
+        played: 0,
+        won: 0,
+        bestScore: 0,
+        bestTime: null
+      };
+
+      let timerId = null;
+      let toastTimer = null;
+      let audioCtx = null;
+      let dragCtx = null;
+
+      // DOM refs
+      const stockEl = document.getElementById('stockPile');
+      const wasteEl = document.getElementById('wastePile');
+      const foundationEls = Array.from(document.querySelectorAll('.foundation-slot'));
+      const tableauRowEl = document.getElementById('tableauRow');
+      const dragLayerEl = document.getElementById('dragLayer');
+      const scoreValEl = document.getElementById('scoreVal');
+      const movesValEl = document.getElementById('movesVal');
+      const timeValEl = document.getElementById('timeVal');
+      const drawModeLabelEl = document.getElementById('drawModeLabel');
+      const autoBtnEl = document.getElementById('btnAutoComplete');
+      const toastEl = document.getElementById('toast');
+
+      // ---------- Audio & Haptics ----------
+      function ensureAudio() {
+        if (!state.settings.sound) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, type, vol) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(vol || 0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function sfxFlip() { playTone(360, 0.045, 'triangle', 0.05); }
+      function sfxPlace() { playTone(480, 0.065, 'sine', 0.06); }
+      function sfxFoundation(rank) {
+        const f = 420 + (rank || 1) * 38;
+        playTone(f, 0.12, 'triangle', 0.08);
+      }
+      function sfxError() { playTone(160, 0.1, 'sawtooth', 0.05); }
+      function sfxWin() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playTone(f, 0.25, 'triangle', 0.09), i * 95);
+        });
+      }
+
+      function vibrate(p) {
+        if (!state.settings.haptic) return;
+        if (navigator.vibrate) {
+          try { navigator.vibrate(p); } catch (_) {}
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      // ---------- Persistence ----------
+      function saveState() {
+        try {
+          const payload = {
+            stock: state.stock,
+            waste: state.waste,
+            foundations: state.foundations,
+            tableau: state.tableau,
+            score: state.score,
+            moves: state.moves,
+            seconds: state.seconds,
+            won: state.won,
+            drawCount: state.drawCount,
+            settings: state.settings
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+        } catch (_) {}
+      }
+
+      function loadState() {
+        try {
+          const rawStats = localStorage.getItem(STATS_KEY);
+          if (rawStats) stats = Object.assign(stats, JSON.parse(rawStats));
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const saved = JSON.parse(raw);
+          if (!saved || !Array.isArray(saved.tableau) || saved.tableau.length !== 7) return false;
+          state.stock = saved.stock || [];
+          state.waste = saved.waste || [];
+          state.foundations = saved.foundations || [[], [], [], []];
+          state.tableau = saved.tableau;
+          state.score = saved.score || 0;
+          state.moves = saved.moves || 0;
+          state.seconds = saved.seconds || 0;
+          state.won = !!saved.won;
+          state.drawCount = saved.drawCount === 3 ? 3 : 1;
+          if (saved.settings) state.settings = Object.assign(state.settings, saved.settings);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // ---------- Deck & Deal ----------
+      function createDeck() {
+        const deck = [];
+        let uid = 1;
+        for (let s = 0; s < 4; s++) {
+          for (let r = 1; r <= 13; r++) {
+            deck.push({
+              id: uid++,
+              suitIdx: s,
+              suit: SUITS[s].sym,
+              color: SUITS[s].color,
+              rank: r,
+              faceUp: false
+            });
+          }
+        }
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = deck[i];
+          deck[i] = deck[j];
+          deck[j] = tmp;
+        }
+        return deck;
+      }
+
+      function startNewGame() {
+        const deck = createDeck();
+        state.tableau = [[], [], [], [], [], [], []];
+        state.foundations = [[], [], [], []];
+        state.waste = [];
+        state.stock = [];
+        state.score = 0;
+        state.moves = 0;
+        state.seconds = 0;
+        state.won = false;
+        state.selected = null;
+        state.history = [];
+        state.autoCompleting = false;
+
+        let idx = 0;
+        for (let col = 0; col < 7; col++) {
+          for (let row = 0; row <= col; row++) {
+            const card = deck[idx++];
+            card.faceUp = row === col;
+            state.tableau[col].push(card);
+          }
+        }
+        while (idx < deck.length) {
+          const card = deck[idx++];
+          card.faceUp = false;
+          state.stock.push(card);
+        }
+
+        stats.played++;
+        saveState();
+        startTimer();
+        renderAll();
+        closeAllModals();
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (!state.won) {
+            state.seconds++;
+            timeValEl.textContent = formatTime(state.seconds);
+            if (state.seconds % 5 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      // ---------- Rules & Moves ----------
+      function cloneCards(arr) {
+        return arr.map((c) => Object.assign({}, c));
+      }
+
+      function pushHistory() {
+        state.history.push({
+          stock: cloneCards(state.stock),
+          waste: cloneCards(state.waste),
+          foundations: state.foundations.map(cloneCards),
+          tableau: state.tableau.map(cloneCards),
+          score: state.score,
+          moves: state.moves
+        });
+        if (state.history.length > 80) state.history.shift();
+      }
+
+      function canPlaceOnFoundation(card, fIdx) {
+        const pile = state.foundations[fIdx];
+        if (pile.length === 0) return card.rank === 1 && card.suitIdx === fIdx;
+        const top = pile[pile.length - 1];
+        return top.suitIdx === card.suitIdx && card.rank === top.rank + 1;
+      }
+
+      function canPlaceOnTableau(card, colIdx) {
+        const col = state.tableau[colIdx];
+        if (col.length === 0) return card.rank === 13;
+        const top = col[col.length - 1];
+        if (!top.faceUp) return false;
+        return top.color !== card.color && card.rank === top.rank - 1;
+      }
+
+      function getMovingCards(src) {
+        if (src.zone === 'waste') {
+          if (state.waste.length === 0) return [];
+          return [state.waste[state.waste.length - 1]];
+        }
+        if (src.zone === 'foundation') {
+          const p = state.foundations[src.pileIdx];
+          if (p.length === 0) return [];
+          return [p[p.length - 1]];
+        }
+        if (src.zone === 'tableau') {
+          const col = state.tableau[src.pileIdx];
+          if (src.cardIdx < 0 || src.cardIdx >= col.length || !col[src.cardIdx].faceUp) return [];
+          return col.slice(src.cardIdx);
+        }
+        return [];
+      }
+
+      function executeMove(src, destZone, destIdx) {
+        const cards = getMovingCards(src);
+        if (cards.length === 0) return false;
+
+        if (destZone === 'foundation') {
+          if (cards.length !== 1) return false;
+          if (!canPlaceOnFoundation(cards[0], destIdx)) return false;
+        } else if (destZone === 'tableau') {
+          if (src.zone === 'tableau' && src.pileIdx === destIdx) return false;
+          if (!canPlaceOnTableau(cards[0], destIdx)) return false;
+        } else {
+          return false;
+        }
+
+        pushHistory();
+
+        // Remove from source
+        if (src.zone === 'waste') {
+          state.waste.pop();
+        } else if (src.zone === 'foundation') {
+          state.foundations[src.pileIdx].pop();
+        } else if (src.zone === 'tableau') {
+          const col = state.tableau[src.pileIdx];
+          col.splice(src.cardIdx);
+          if (col.length > 0 && !col[col.length - 1].faceUp) {
+            col[col.length - 1].faceUp = true;
+            state.score += 5;
+          }
+        }
+
+        // Add to destination
+        if (destZone === 'foundation') {
+          state.foundations[destIdx].push(cards[0]);
+          if (src.zone !== 'foundation') state.score += 10;
+          sfxFoundation(cards[0].rank);
+          vibrate(14);
+        } else {
+          state.tableau[destIdx].push(...cards);
+          if (src.zone === 'waste') state.score += 5;
+          if (src.zone === 'foundation') state.score = Math.max(0, state.score - 15);
+          sfxPlace();
+          vibrate(10);
+        }
+
+        state.moves++;
+        state.selected = null;
+        renderAll();
+        saveState();
+        checkWin();
+        return true;
+      }
+
+      function drawFromStock() {
+        if (state.won || state.autoCompleting) return;
+        state.selected = null;
+
+        if (state.stock.length === 0) {
+          if (state.waste.length === 0) return;
+          pushHistory();
+          while (state.waste.length > 0) {
+            const c = state.waste.pop();
+            c.faceUp = false;
+            state.stock.push(c);
+          }
+          if (state.drawCount === 1) state.score = Math.max(0, state.score - 20);
+          state.moves++;
+          sfxFlip();
+          vibrate(10);
+          renderAll();
+          saveState();
+          return;
+        }
+
+        pushHistory();
+        const count = Math.min(state.drawCount, state.stock.length);
+        for (let i = 0; i < count; i++) {
+          const c = state.stock.pop();
+          c.faceUp = true;
+          state.waste.push(c);
+        }
+        state.moves++;
+        sfxFlip();
+        vibrate(8);
+        renderAll();
+        saveState();
+      }
+
+      function trySmartAutoMove(src) {
+        const cards = getMovingCards(src);
+        if (cards.length === 0) return false;
+
+        // 1. Try foundation first if single card
+        if (cards.length === 1 && src.zone !== 'foundation') {
+          const fIdx = cards[0].suitIdx;
+          if (canPlaceOnFoundation(cards[0], fIdx)) {
+            return executeMove(src, 'foundation', fIdx);
+          }
+        }
+
+        // 2. Try non-empty tableau columns first, then empty columns (for Kings)
+        for (let pass = 0; pass < 2; pass++) {
+          for (let col = 0; col < 7; col++) {
+            if (src.zone === 'tableau' && src.pileIdx === col) continue;
+            const isEmpty = state.tableau[col].length === 0;
+            if ((pass === 0 && isEmpty) || (pass === 1 && !isEmpty)) continue;
+            if (canPlaceOnTableau(cards[0], col)) {
+              // Avoid pointless King bounce between two empty bases
+              if (src.zone === 'tableau' && src.cardIdx === 0 && isEmpty) continue;
+              return executeMove(src, 'tableau', col);
+            }
+          }
+        }
+        return false;
+      }
+
+      function doUndo() {
+        if (state.history.length === 0) {
+          showToast('مفيش خطوات للرجوع');
+          return;
+        }
+        const prev = state.history.pop();
+        state.stock = prev.stock;
+        state.waste = prev.waste;
+        state.foundations = prev.foundations;
+        state.tableau = prev.tableau;
+        state.score = prev.score;
+        state.moves = prev.moves;
+        state.selected = null;
+        state.autoCompleting = false;
+        sfxFlip();
+        vibrate(10);
+        renderAll();
+        saveState();
+      }
+
+      function canAutoComplete() {
+        if (state.won || state.stock.length > 0 || state.waste.length > 0) return false;
+        let remaining = 0;
+        for (let c = 0; c < 7; c++) {
+          for (let i = 0; i < state.tableau[c].length; i++) {
+            if (!state.tableau[c][i].faceUp) return false;
+            remaining++;
+          }
+        }
+        return remaining > 0;
+      }
+
+      function runAutoCompleteStep() {
+        if (!state.autoCompleting || state.won) return;
+        for (let c = 0; c < 7; c++) {
+          const col = state.tableau[c];
+          if (col.length === 0) continue;
+          const top = col[col.length - 1];
+          if (canPlaceOnFoundation(top, top.suitIdx)) {
+            executeMove({ zone: 'tableau', pileIdx: c, cardIdx: col.length - 1 }, 'foundation', top.suitIdx);
+            if (!state.won) setTimeout(runAutoCompleteStep, 95);
+            return;
+          }
+        }
+        state.autoCompleting = false;
+      }
+
+      function findHint() {
+        clearHintGlow();
+        // 1. Any top card to foundation
+        if (state.waste.length > 0) {
+          const c = state.waste[state.waste.length - 1];
+          if (canPlaceOnFoundation(c, c.suitIdx)) {
+            highlightHint(wasteEl.lastElementChild, foundationEls[c.suitIdx]);
+            return;
+          }
+        }
+        for (let col = 0; col < 7; col++) {
+          const pile = state.tableau[col];
+          if (pile.length === 0) continue;
+          const top = pile[pile.length - 1];
+          if (canPlaceOnFoundation(top, top.suitIdx)) {
+            const colEl = tableauRowEl.children[col];
+            highlightHint(colEl.lastElementChild, foundationEls[top.suitIdx]);
+            return;
+          }
+        }
+        // 2. Tableau stack move that reveals a face-down card or frees a column
+        for (let col = 0; col < 7; col++) {
+          const pile = state.tableau[col];
+          const firstUp = pile.findIndex((c) => c.faceUp);
+          if (firstUp === -1) continue;
+          const card = pile[firstUp];
+          for (let dest = 0; dest < 7; dest++) {
+            if (dest === col) continue;
+            if (firstUp === 0 && state.tableau[dest].length === 0) continue;
+            if (canPlaceOnTableau(card, dest)) {
+              const srcEl = tableauRowEl.children[col].querySelector(`[data-cidx="${firstUp}"]`);
+              const destColEl = tableauRowEl.children[dest];
+              highlightHint(srcEl, destColEl.lastElementChild);
+              return;
+            }
+          }
+        }
+        // 3. Waste to tableau
+        if (state.waste.length > 0) {
+          const c = state.waste[state.waste.length - 1];
+          for (let dest = 0; dest < 7; dest++) {
+            if (canPlaceOnTableau(c, dest)) {
+              highlightHint(wasteEl.lastElementChild, tableauRowEl.children[dest].lastElementChild);
+              return;
+            }
+          }
+        }
+        // 4. Stock draw
+        if (state.stock.length > 0 || state.waste.length > 0) {
+          highlightHint(stockEl, null);
+          showToast('اسحب ورقة جديدة من الكومة');
+          return;
+        }
+        showToast('لا توجد حركات متاحة حالياً');
+      }
+
+      function clearHintGlow() {
+        document.querySelectorAll('.hint-glow').forEach((el) => el.classList.remove('hint-glow'));
+      }
+
+      function highlightHint(el1, el2) {
+        if (el1) el1.classList.add('hint-glow');
+        if (el2) el2.classList.add('hint-glow');
+        sfxFlip();
+        setTimeout(clearHintGlow, 1800);
+      }
+
+      function checkWin() {
+        const totalFound = state.foundations.reduce((acc, f) => acc + f.length, 0);
+        if (totalFound !== 52) return;
+        state.won = true;
+        state.autoCompleting = false;
+        stats.won++;
+        if (state.score > stats.bestScore) stats.bestScore = state.score;
+        if (stats.bestTime === null || state.seconds < stats.bestTime) stats.bestTime = state.seconds;
+        saveState();
+
+        sfxWin();
+        vibrate([40, 50, 90]);
+        launchConfetti();
+
+        document.getElementById('winScore').textContent = String(state.score);
+        document.getElementById('winTime').textContent = formatTime(state.seconds);
+        openModal('modalWin');
+      }
+
+      // ---------- Rendering ----------
+      function makeCardEl(card, meta) {
+        const el = document.createElement('div');
+        el.className = 'card ' + (card.faceUp ? card.color : 'face-down');
+        if (meta && typeof meta.cardIdx === 'number') el.dataset.cidx = String(meta.cardIdx);
+
+        if (card.faceUp) {
+          const rankStr = RANKS[card.rank];
+          const isCourt = card.rank >= 11;
+          el.innerHTML = `
+            <div class="card-top">
+              <span class="card-rank">${rankStr}</span>
+              <span class="card-suit-sm">${card.suit}</span>
+            </div>
+            <div class="card-center${isCourt ? ' court' : ''}">${isCourt ? rankStr + card.suit : card.suit}</div>
+          `;
+        }
+        return el;
+      }
+
+      function syncHUD() {
+        scoreValEl.textContent = String(state.score);
+        movesValEl.textContent = String(state.moves);
+        timeValEl.textContent = formatTime(state.seconds);
+        drawModeLabelEl.textContent = state.drawCount === 3 ? 'سحب 3' : 'سحب 1';
+
+        document.body.setAttribute('data-theme', state.settings.theme);
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) {
+          const t = state.settings.theme;
+          meta.setAttribute('content', t === 'midnight' ? '#050a18' : (t === 'classic' ? '#0e4a2b' : '#020c07'));
+        }
+
+        document.getElementById('iconSoundOn').style.display = state.settings.sound ? '' : 'none';
+        document.getElementById('iconSoundOff').style.display = state.settings.sound ? 'none' : '';
+        document.getElementById('swSound').classList.toggle('on', state.settings.sound);
+        document.getElementById('swHaptic').classList.toggle('on', state.settings.haptic);
+        document.getElementById('swSmartTap').classList.toggle('on', state.settings.smartTap);
+
+        document.querySelectorAll('[data-theme-set]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.themeSet === state.settings.theme);
+        });
+        document.querySelectorAll('[data-draw-set]').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.drawSet) === state.drawCount);
+        });
+
+        autoBtnEl.classList.toggle('visible', canAutoComplete() && !state.autoCompleting);
+      }
+
+      function renderAll() {
+        syncHUD();
+
+        // Stock
+        stockEl.innerHTML = state.stock.length > 0 ? '' : '↻';
+        if (state.stock.length > 0) {
+          const back = makeCardEl({ faceUp: false });
+          back.style.pointerEvents = 'none';
+          stockEl.appendChild(back);
+        }
+
+        // Waste (show up to 3 fanned cards in Draw-3 mode)
+        wasteEl.innerHTML = '';
+        const visibleCount = state.drawCount === 3 ? Math.min(3, state.waste.length) : Math.min(1, state.waste.length);
+        const startWaste = state.waste.length - visibleCount;
+        for (let i = startWaste; i < state.waste.length; i++) {
+          const card = state.waste[i];
+          const isTop = i === state.waste.length - 1;
+          const el = makeCardEl(card);
+          const fanOffset = (i - startWaste) * 14;
+          el.style.left = fanOffset + 'px';
+          el.style.zIndex = String(10 + i);
+          if (isTop) {
+            if (state.selected && state.selected.zone === 'waste') el.classList.add('selected');
+            attachCardInteraction(el, { zone: 'waste', pileIdx: 0, cardIdx: i });
+          } else {
+            el.style.pointerEvents = 'none';
+          }
+          wasteEl.appendChild(el);
+        }
+
+        // Foundations
+        foundationEls.forEach((fEl, fIdx) => {
+          fEl.innerHTML = SUITS[fIdx].sym;
+          const pile = state.foundations[fIdx];
+          if (pile.length > 0) {
+            const top = pile[pile.length - 1];
+            const el = makeCardEl(top);
+            if (state.selected && state.selected.zone === 'foundation' && state.selected.pileIdx === fIdx) {
+              el.classList.add('selected');
+            }
+            attachCardInteraction(el, { zone: 'foundation', pileIdx: fIdx, cardIdx: pile.length - 1 });
+            fEl.appendChild(el);
+          }
+        });
+
+        // Tableau
+        tableauRowEl.innerHTML = '';
+        const availH = tableauRowEl.clientHeight || 380;
+
+        for (let col = 0; col < 7; col++) {
+          const colEl = document.createElement('div');
+          colEl.className = 'tableau-col';
+          colEl.dataset.col = String(col);
+
+          const base = document.createElement('div');
+          base.className = 'tableau-base';
+          base.textContent = 'K';
+          base.addEventListener('click', () => {
+            if (state.selected) {
+              if (!executeMove(state.selected, 'tableau', col)) {
+                state.selected = null;
+                renderAll();
+              }
+            }
+          });
+          colEl.appendChild(base);
+
+          const pile = state.tableau[col];
+          const downCount = pile.filter((c) => !c.faceUp).length;
+          const upCount = pile.length - downCount;
+
+          // Dynamic compression so tall columns never clip on Galaxy A26
+          const cardApproxH = (tableauRowEl.clientWidth / 7) * 1.44 || 76;
+          let downStep = 10;
+          let upStep = 25;
+          const maxStackH = Math.max(120, availH - cardApproxH - 14);
+          const neededH = downCount * downStep + Math.max(0, upCount - 1) * upStep;
+          if (neededH > maxStackH && upCount > 1) {
+            const ratio = maxStackH / neededH;
+            downStep = Math.max(5, Math.floor(downStep * ratio));
+            upStep = Math.max(15, Math.floor(upStep * ratio));
+          }
+
+          let y = 0;
+          pile.forEach((card, idx) => {
+            const el = makeCardEl(card, { cardIdx: idx });
+            el.style.top = y + 'px';
+            el.style.zIndex = String(10 + idx);
+
+            if (card.faceUp) {
+              if (
+                state.selected &&
+                state.selected.zone === 'tableau' &&
+                state.selected.pileIdx === col &&
+                idx >= state.selected.cardIdx
+              ) {
+                el.classList.add('selected');
+              }
+              attachCardInteraction(el, { zone: 'tableau', pileIdx: col, cardIdx: idx });
+            } else {
+              el.style.cursor = 'default';
+            }
+
+            colEl.appendChild(el);
+            y += card.faceUp ? upStep : downStep;
+          });
+
+          tableauRowEl.appendChild(colEl);
+        }
+      }
+
+      // ---------- Pointer Drag & Smart Tap ----------
+      function attachCardInteraction(el, src) {
+        el.addEventListener('pointerdown', (e) => {
+          if (state.won || state.autoCompleting) return;
+          e.stopPropagation();
+          const rect = el.getBoundingClientRect();
+          dragCtx = {
+            src,
+            startX: e.clientX,
+            startY: e.clientY,
+            offsetX: e.clientX - rect.left,
+            offsetY: e.clientY - rect.top,
+            cardW: rect.width,
+            dragging: false,
+            cards: getMovingCards(src)
+          };
+        });
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragCtx) return;
+        const dx = e.clientX - dragCtx.startX;
+        const dy = e.clientY - dragCtx.startY;
+        if (!dragCtx.dragging && Math.hypot(dx, dy) > 8) {
+          dragCtx.dragging = true;
+          dragLayerEl.innerHTML = '';
+          dragCtx.cards.forEach((c, i) => {
+            const ghost = makeCardEl(c);
+            ghost.style.width = dragCtx.cardW + 'px';
+            ghost.style.top = (i * 22) + 'px';
+            dragLayerEl.appendChild(ghost);
+          });
+        }
+        if (dragCtx.dragging) {
+          dragLayerEl.style.transform = `translate3d(${e.clientX - dragCtx.offsetX}px, ${e.clientY - dragCtx.offsetY}px, 0)`;
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!dragCtx) return;
+        const ctx = dragCtx;
+        dragCtx = null;
+
+        if (ctx.dragging) {
+          dragLayerEl.innerHTML = '';
+          const dropX = e.clientX;
+          const dropY = e.clientY;
+          let moved = false;
+
+          // Check foundation drop
+          if (ctx.cards.length === 1) {
+            for (let f = 0; f < 4; f++) {
+              const r = foundationEls[f].getBoundingClientRect();
+              if (dropX >= r.left - 10 && dropX <= r.right + 10 && dropY >= r.top - 10 && dropY <= r.bottom + 14) {
+                moved = executeMove(ctx.src, 'foundation', f);
+                if (moved) break;
+              }
+            }
+          }
+
+          // Check tableau drop
+          if (!moved) {
+            const cols = Array.from(tableauRowEl.children);
+            for (let c = 0; c < cols.length; c++) {
+              const r = cols[c].getBoundingClientRect();
+              if (dropX >= r.left - 6 && dropX <= r.right + 6 && dropY >= r.top - 10 && dropY <= r.bottom + 20) {
+                moved = executeMove(ctx.src, 'tableau', c);
+                if (moved) break;
+              }
+            }
+          }
+
+          if (!moved) {
+            sfxError();
+            renderAll();
+          }
+          return;
+        }
+
+        // Handle Tap
+        handleCardTap(ctx.src);
+      });
+
+      function handleCardTap(src) {
+        // If a card is already selected, try moving selected -> tapped destination
+        if (state.selected) {
+          const same =
+            state.selected.zone === src.zone &&
+            state.selected.pileIdx === src.pileIdx &&
+            state.selected.cardIdx === src.cardIdx;
+
+          if (same) {
+            if (!trySmartAutoMove(src)) {
+              state.selected = null;
+              renderAll();
+            }
+            return;
+          }
+
+          if (src.zone === 'tableau' && executeMove(state.selected, 'tableau', src.pileIdx)) return;
+          if (src.zone === 'foundation' && executeMove(state.selected, 'foundation', src.pileIdx)) return;
+        }
+
+        // Smart single-tap auto move
+        if (state.settings.smartTap) {
+          if (trySmartAutoMove(src)) return;
+        }
+
+        // Otherwise select the tapped card
+        state.selected = src;
+        sfxFlip();
+        renderAll();
+      }
+
+      // ---------- Modals & Confetti ----------
+      function openModal(id) {
+        if (id === 'modalStats') {
+          document.getElementById('stPlayed').textContent = String(stats.played);
+          document.getElementById('stWon').textContent = String(stats.won);
+          document.getElementById('stBestScore').textContent = String(stats.bestScore);
+          document.getElementById('stBestTime').textContent = stats.bestTime !== null ? formatTime(stats.bestTime) : '--:--';
+        }
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#10b981', '#fbbf24', '#38bdf8', '#ef4444', '#ffffff'];
+        const parts = Array.from({ length: 90 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 120,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4.5,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        let frames = 0;
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          parts.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06;
+            p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 140) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // ---------- Events ----------
+      function bindEvents() {
+        stockEl.addEventListener('click', drawFromStock);
+
+        foundationEls.forEach((fEl, fIdx) => {
+          fEl.addEventListener('click', () => {
+            if (state.selected) {
+              if (!executeMove(state.selected, 'foundation', fIdx)) {
+                state.selected = null;
+                renderAll();
+              }
+            }
+          });
+        });
+
+        document.getElementById('btnUndo').addEventListener('click', doUndo);
+        document.getElementById('btnHint').addEventListener('click', findHint);
+        document.getElementById('btnNewGame').addEventListener('click', () => {
+          startNewGame();
+          showToast('بدأت جولة سوليتير جديدة');
+        });
+        document.getElementById('btnDrawMode').addEventListener('click', () => {
+          state.drawCount = state.drawCount === 1 ? 3 : 1;
+          saveState();
+          renderAll();
+          showToast(state.drawCount === 3 ? 'تم التحويل إلى سحب 3 ورقات' : 'تم التحويل إلى سحب ورقة واحدة');
+        });
+
+        autoBtnEl.addEventListener('click', () => {
+          state.autoCompleting = true;
+          autoBtnEl.classList.remove('visible');
+          runAutoCompleteStep();
+        });
+
+        document.getElementById('btnSound').addEventListener('click', () => {
+          state.settings.sound = !state.settings.sound;
+          syncHUD();
+          saveState();
+        });
+        document.getElementById('btnStats').addEventListener('click', () => openModal('modalStats'));
+        document.getElementById('btnSettings').addEventListener('click', () => openModal('modalSettings'));
+
+        document.querySelectorAll('[data-theme-set]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.settings.theme = b.dataset.themeSet;
+            syncHUD();
+            saveState();
+          });
+        });
+
+        document.querySelectorAll('[data-draw-set]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.drawCount = Number(b.dataset.drawSet);
+            syncHUD();
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('swSmartTap').addEventListener('click', () => {
+          state.settings.smartTap = !state.settings.smartTap;
+          syncHUD();
+          saveState();
+        });
+        document.getElementById('swSound').addEventListener('click', () => {
+          state.settings.sound = !state.settings.sound;
+          syncHUD();
+          saveState();
+        });
+        document.getElementById('swHaptic').addEventListener('click', () => {
+          state.settings.haptic = !state.settings.haptic;
+          syncHUD();
+          saveState();
+        });
+
+        document.getElementById('btnResetStats').addEventListener('click', () => {
+          stats = { played: 0, won: 0, bestScore: 0, bestTime: null };
+          saveState();
+          openModal('modalStats');
+          showToast('تم تصفير الإحصائيات');
+        });
+
+        document.getElementById('btnWinNew').addEventListener('click', startNewGame);
+        document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeAllModals));
+        document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+          bg.addEventListener('click', (e) => {
+            if (e.target === bg) closeAllModals();
+          });
+        });
+
+        window.addEventListener('resize', renderAll);
+      }
+
+      window.addEventListener('load', () => {
+        bindEvents();
+        const loaded = loadState();
+        if (!loaded || state.won) {
+          startNewGame();
+        } else {
+          renderAll();
+          startTimer();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

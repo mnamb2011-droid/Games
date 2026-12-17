@@ -1,0 +1,59 @@
+name: Build A26 Games Hub APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restructure flat files into Android project layout
+        run: |
+          mkdir -p app/src/main/java/com/a26games/hub
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/assets
+
+          mv app_build.gradle.kts app/build.gradle.kts
+          mv AndroidManifest.xml app/src/main/AndroidManifest.xml
+          mv MainActivity.kt app/src/main/java/com/a26games/hub/MainActivity.kt
+          mv themes.xml app/src/main/res/values/themes.xml
+          mv ic_launcher.xml app/src/main/res/drawable/ic_launcher.xml
+
+          for f in index.html sudoku_a26.html game_2048_a26.html solitaire_a26.html chess_a26.html domino_a26.html ludo_a26.html; do
+            mv "$f" "app/src/main/assets/$f"
+          done
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK 35 packages via pre-installed sdkmanager
+        run: |
+          SDK_MANAGER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager | head -n 1)
+          echo "Using sdkmanager: $SDK_MANAGER"
+          yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDK_MANAGER" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: A26-Games-Hub-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
