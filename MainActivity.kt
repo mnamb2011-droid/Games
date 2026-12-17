@@ -3,10 +3,12 @@ package com.a26games.hub
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
+import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -32,9 +34,21 @@ class MainActivity : AppCompatActivity() {
             isAppearanceLightNavigationBars = false
         }
 
+        val rootContainer = FrameLayout(this).apply {
+            setBackgroundColor(Color.BLACK)
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
         webView = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
             overScrollMode = WebView.OVER_SCROLL_NEVER
+            layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
             webViewClient = WebViewClient()
             webChromeClient = WebChromeClient()
             settings.apply {
@@ -53,13 +67,18 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
-            val sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(sysBars.left, sysBars.top, sysBars.right, sysBars.bottom)
-            insets
+        rootContainer.addView(webView)
+
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            WindowInsetsCompat.CONSUMED
         }
 
-        setContentView(webView)
+        setContentView(rootContainer)
+        ViewCompat.requestApplyInsets(rootContainer)
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState)

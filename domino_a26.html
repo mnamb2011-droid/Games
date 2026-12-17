@@ -616,6 +616,16 @@
       box-shadow: 0 6px 18px var(--accent-glow);
     }
 
+
+    /* Pro Strategy Guide Modal */
+    .guide-list { display: flex; flex-direction: column; gap: 9px; max-height: 62dvh; overflow-y: auto; padding-left: 2px; }
+    .guide-card { background: var(--surface-2); border: 1px solid var(--surface-3); border-radius: 13px; padding: 11px 12px; }
+    .guide-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .guide-title { font-size: 0.88rem; font-weight: 900; color: var(--text); }
+    .guide-tag { font-size: 0.66rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; direction: ltr; white-space: nowrap; }
+    .guide-desc { font-size: 0.77rem; line-height: 1.55; color: var(--text-muted); }
+    .guide-tip { margin-top: 6px; padding: 5px 8px; border-radius: 8px; background: rgba(34, 197, 94, 0.12); color: #4ade80; font-size: 0.72rem; font-weight: 700; }
+
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -642,6 +652,9 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn" id="btnGuide" title="دليل الاحتراف" aria-label="دليل الاحتراف" style="border-color:var(--accent);color:var(--accent);">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        </button>
         <button class="icon-btn" id="btnSound" title="الصوت" aria-label="تبديل الصوت">
           <svg id="iconSoundOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           <svg id="iconSoundOff" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
@@ -782,6 +795,58 @@
       </div>
       <div class="modal-actions">
         <button class="primary-btn" id="btnNextRound">الدور التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Strategy Guide Modal -->
+  <div class="modal-backdrop" id="modalGuide">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📖 دليل احتراف الدومينو (أسرار القهوة)</h3>
+        <button class="close-btn" data-close="modalGuide">✕</button>
+      </div>
+      <div class="guide-list">
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">التخلص من الدبلات والتقيل بدري</span>
+            <span class="guide-tag">Shed Heavy & Doubles</span>
+          </div>
+          <p class="guide-desc">الدبلات (زي 6-6 و 5-5) والورق التقيل خطر جداً لو فضلت في إيدك لآخر الدور؛ تخلص منها أول ما تلاقي فرصة، لأن الدبل ملهوش غير رقم واحد يتلعب عليه.</p>
+          <div class="guide-tip">💡 لو اتقفل الدور وإيدك تقيلة هتخسر نقط كتير.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">قاعدة الـ 7 ورقات (العدّ)</span>
+            <span class="guide-tag">Tile Counting</span>
+          </div>
+          <p class="guide-desc">كل رقم من 0 لـ 6 موجود في 7 ورقات بالظبط (منهم الدبل). عدّ كام ورقة نزلت من رقم معين على الطاولة + اللي في إيدك عشان تعرف فاضل منه كام مع الخصم!</p>
+          <div class="guide-tip">💡 لو نزل 6 ورقات من رقم 4 ومعاك السابعة، تقدر تقفل بيها الدور.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">السيطرة على الطرفين بنفس الرقم</span>
+            <span class="guide-tag">Suit Dominance</span>
+          </div>
+          <p class="guide-desc">لو معاك 3 أو 4 ورقات فيها رقم معين (مثلاً 5)، حاول دايماً تخلي واحد من الطرفين 5 — ويا سلام لو قفلت الطرفين 5 عشان تجبر الخصم يسحب أو يباصي.</p>
+          <div class="guide-tip">💡 التحكم في الأطراف بيدي الأفضلية طول الدور.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">قراءة ورق الخصم عند السحب والباص</span>
+            <span class="guide-tag">Read Opponent</span>
+          </div>
+          <p class="guide-desc">لما الخصم يسحب أو يعدّي دوره والأطراف مثلاً (3 و 6)، اعرف فوراً إنه معهوش ولا 3 ولا 6 — فارجعله الأرقام دي تاني كل ما تقدر!</p>
+          <div class="guide-tip">💡 أقوى سلاح ضد الكمبيوتر في مستوى "المعلم".</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">فن التقفيل الذكي (القفلة)</span>
+            <span class="guide-tag">Smart Blocking</span>
+          </div>
+          <p class="guide-desc">لو مجموع نقط ورقك قليل جداً (مثلاً 8 نقط) ومعاك آخر ورقة تقفل بيها الطرفين على رقم خلص من الطاولة، اقفل الدور فوراً واكسب فرق النقط!</p>
+          <div class="guide-tip">💡 احسب نقطك قبل ما تقفل عشان متخسرش القفلة.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1834,6 +1899,7 @@
           saveState();
         });
         document.getElementById('btnStats').addEventListener('click', () => openModal('modalStats'));
+        document.getElementById('btnGuide').addEventListener('click', () => openModal('modalGuide'));
         document.getElementById('btnSettings').addEventListener('click', () => openModal('modalSettings'));
 
         document.querySelectorAll('[data-rule-set]').forEach((b) => {

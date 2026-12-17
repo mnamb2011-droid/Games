@@ -627,6 +627,16 @@
       box-shadow: 0 6px 18px var(--accent-glow);
     }
 
+
+    /* Pro Strategy Guide Modal */
+    .guide-list { display: flex; flex-direction: column; gap: 9px; max-height: 62dvh; overflow-y: auto; padding-left: 2px; }
+    .guide-card { background: var(--surface-2); border: 1px solid var(--surface-3); border-radius: 13px; padding: 11px 12px; }
+    .guide-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .guide-title { font-size: 0.88rem; font-weight: 900; color: var(--text); }
+    .guide-tag { font-size: 0.66rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; direction: ltr; white-space: nowrap; }
+    .guide-desc { font-size: 0.77rem; line-height: 1.55; color: var(--text-muted); }
+    .guide-tip { margin-top: 6px; padding: 5px 8px; border-radius: 8px; background: rgba(34, 197, 94, 0.12); color: #4ade80; font-size: 0.72rem; font-weight: 700; }
+
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -653,6 +663,9 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn" id="btnGuide" title="دليل الاحتراف" aria-label="دليل الاحتراف" style="border-color:var(--accent);color:var(--accent);">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        </button>
         <button class="icon-btn" id="btnSound" title="الصوت" aria-label="تبديل الصوت">
           <svg id="iconSoundOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           <svg id="iconSoundOff" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
@@ -804,6 +817,58 @@
       <div class="modal-actions">
         <button class="secondary-btn" id="btnEndUndo">تراجع</button>
         <button class="primary-btn" id="btnEndNew">مباراة جديدة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Strategy Guide Modal -->
+  <div class="modal-backdrop" id="modalGuide">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📖 دليل احتراف الشطرنج (تكتيكات البطولات)</h3>
+        <button class="close-btn" data-close="modalGuide">✕</button>
+      </div>
+      <div class="guide-list">
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">السيطرة على المركز</span>
+            <span class="guide-tag">Center Control</span>
+          </div>
+          <p class="guide-desc">في أول 5 نقلات، حط جنودك في مربعات المركز (e4 / d4) وطلع الأحصنة والأفيال ناحية النص؛ القطعة في المركز بتتحكم في ضعف المربعات.</p>
+          <div class="guide-tip">💡 ابعد عن تحريك نفس القطعة مرتين في الافتتاح.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">التبييت المبكر لحماية الملك</span>
+            <span class="guide-tag">Early Castling</span>
+          </div>
+          <p class="guide-desc">أمّن ملكك بالتبييت في أول 7–10 نقلات عشان تربط الرخّين ببعض وتحمي الملك ورا سور من الجنود.</p>
+          <div class="guide-tip">💡 الملك في نص الرقعة بيبقى هدف سهل للهجوم.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">الشوكة (الهجوم المزدوج)</span>
+            <span class="guide-tag">The Fork</span>
+          </div>
+          <p class="guide-desc">حرك قطعة (خصوصاً الحصان أو الجندي) بحيث تهدد قطعتين غاليين للخصم في نفس الوقت (مثلاً الملك والوزير) — هيضطر يخسر واحدة منهم!</p>
+          <div class="guide-tip">💡 الحصان أخطر قطعة في الشوكة لأنه بينط فوق القطع.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">التثبيت والسيخ</span>
+            <span class="guide-tag">Pin & Skewer</span>
+          </div>
+          <p class="guide-desc">التثبيت: تهدد قطعة بالرخ أو الفيل ووراءها الملك أو الوزير فماتقدرش تتحرك. السيخ: العكس، تهدد الملك فيتحرك وتاكل القطعة اللي وراه.</p>
+          <div class="guide-tip">💡 دايماً راقب الخطوط المستقيمة والأقطار المفتوحة.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">الكش المكتشف ونهايات اللعب</span>
+            <span class="guide-tag">Discovered Check & Endgame</span>
+          </div>
+          <p class="guide-desc">الكش المكتشف: تحرك قطعة فتفتح طريق كش لقطعة تانية وراها، فتقدر تاكل بالقطعة المتحركة ببلاش! وفي نهاية الدور، طلّع الملك للهجوم وساعد جنودك تترقى لوزير.</p>
+          <div class="guide-tip">💡 الملك في نهاية اللعب قطعة هجومية قوية جداً.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1799,6 +1864,7 @@
           saveState();
         });
         document.getElementById('btnNewGame').addEventListener('click', () => openModal('modalSettings'));
+        document.getElementById('btnGuide').addEventListener('click', () => openModal('modalGuide'));
         document.getElementById('btnSettings').addEventListener('click', () => openModal('modalSettings'));
         document.getElementById('btnStats').addEventListener('click', () => openModal('modalStats'));
 

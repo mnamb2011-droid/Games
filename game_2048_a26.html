@@ -669,6 +669,16 @@
       box-shadow: 0 6px 18px var(--accent-glow);
     }
 
+
+    /* Pro Strategy Guide Modal */
+    .guide-list { display: flex; flex-direction: column; gap: 9px; max-height: 62dvh; overflow-y: auto; padding-left: 2px; }
+    .guide-card { background: var(--surface-2); border: 1px solid var(--surface-3); border-radius: 13px; padding: 11px 12px; }
+    .guide-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .guide-title { font-size: 0.88rem; font-weight: 900; color: var(--text); }
+    .guide-tag { font-size: 0.66rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; direction: ltr; white-space: nowrap; }
+    .guide-desc { font-size: 0.77rem; line-height: 1.55; color: var(--text-muted); }
+    .guide-tip { margin-top: 6px; padding: 5px 8px; border-radius: 8px; background: rgba(34, 197, 94, 0.12); color: #4ade80; font-size: 0.72rem; font-weight: 700; }
+
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -701,6 +711,9 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn" id="btnGuide" title="دليل الاحتراف" aria-label="دليل الاحتراف" style="border-color:var(--accent);color:var(--accent);">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        </button>
         <button class="icon-btn" id="btnSound" title="الصوت" aria-label="تبديل الصوت">
           <svg id="iconSoundOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
           <svg id="iconSoundOff" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
@@ -844,6 +857,58 @@
         <button class="secondary-btn" id="btnContinue" style="display:none;">كمل اللعب (4096+)</button>
         <button class="secondary-btn" id="btnUndoLast" style="display:none;">تراجع خطوة</button>
         <button class="primary-btn" id="btnPlayAgain">لعبة جديدة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Strategy Guide Modal -->
+  <div class="modal-backdrop" id="modalGuide">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📖 دليل احتراف 2048 (الوصول لـ 4096+)</h3>
+        <button class="close-btn" data-close="modalGuide">✕</button>
+      </div>
+      <div class="guide-list">
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">قاعدة الزاوية الثابتة</span>
+            <span class="guide-tag">Corner Anchor</span>
+          </div>
+          <p class="guide-desc">اختار زاوية واحدة (مثلاً تحت يمين) وثبّت فيها أكبر رقم عندك طول اللعبة وماتحركوش منها أبداً.</p>
+          <div class="guide-tip">💡 السر الأول لأي لاعب محترف في 2048.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">السلسلة الثعبانية التنازلية</span>
+            <span class="guide-tag">Snake Chain</span>
+          </div>
+          <p class="guide-desc">رتّب الأرقام الكبيرة في الصف اللي تحت من الكبير للصغير (512 → 256 → 128 → 64) وكمل الصف اللي فوقه بالعكس عشان كل دمج يصب في الزاوية.</p>
+          <div class="guide-tip">💡 هيخلي الدمج يحصل زي الدومينو ورا بعض!</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">ممنوع السحب في الاتجاه الرابع</span>
+            <span class="guide-tag">3-Direction Rule</span>
+          </div>
+          <p class="guide-desc">لو زاويتك تحت يمين، العب بـ 3 اتجاهات بس (تحت، يمين، شمال) ومتسحبش لفوق أبداً إلا لو مضطر ومفيش حركة تانية.</p>
+          <div class="guide-tip">💡 السحب لفوق بيطلع أكبر رقم بره الزاوية ويبوظ الترتيب.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">إقفال الصف الأساسي</span>
+            <span class="guide-tag">Lock Base Row</span>
+          </div>
+          <p class="guide-desc">خلي الصف السفلي مليان دايماً بـ 4 أرقام عشان لو اضطريت تسحب شمال، أكبر رقم في الزاوية يفضل ثابت مكانه ومايتزحزحش.</p>
+          <div class="guide-tip">💡 لو الصف فاضي فيه خانة، السحب شمال هيسحب الزاوية معاه!</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-head">
+            <span class="guide-title">إدارة التراجع الذكي</span>
+            <span class="guide-tag">Pro Undo</span>
+          </div>
+          <p class="guide-desc">احتفظ بزر التراجع للحظة اللي يظهر فيها رقم 2 في مكان غلط بعد حركة اضطرارية لفوق، أو لما تغلط في اتجاه السحب.</p>
+          <div class="guide-tip">💡 تراجع خطوة واحدة ممكن ينقذ جولة 2048 كاملة.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1481,6 +1546,7 @@
         });
 
         document.getElementById('btnGridSize').addEventListener('click', () => openModal('modalSettings'));
+        document.getElementById('btnGuide').addEventListener('click', () => openModal('modalGuide'));
         document.getElementById('btnSettings').addEventListener('click', () => openModal('modalSettings'));
         document.getElementById('btnStats').addEventListener('click', () => openModal('modalStats'));
 
